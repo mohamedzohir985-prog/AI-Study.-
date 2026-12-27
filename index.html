@@ -205,9 +205,9 @@ const ask=(msg,fn,ok='نعم، احذف')=>{M={kind:'confirm',msg,fn,ok};drawMod
 /* ---------- AI ---------- */
 let SAMPLE=null,SLIM=null;
 let AIST='لم يبدأ';
-try{if(window.claude&&claude.use){AIST='ينتظر';claude.use('sample').then(f=>{SAMPLE=f||null;AIST=f?'متاح':'الصفحة لا تملك صلاحية Claude هنا';if(f&&f.limits)f.limits().then(l=>{SLIM=l;}).catch(()=>{});}).catch(e=>{AIST='خطأ: '+(e&&e.message||e);});}else{AIST='الصفحة مفتوحة خارج Claude';}}catch(e){AIST='خطأ: '+e;}
+try{if(window.claude&&claude.use){AIST='ينتظر';claude.use('sample').then(f=>{SAMPLE=f||null;AIST=f?'متاح':'الصفحة لا تملك صلاحية Claude هنا';if(f&&f.limits)f.limits().then(l=>{SLIM=l;}).catch(()=>{});}).catch(e=>{AIST='خطأ: '+(e&&e.message||e);});}else{AIST='خارج Claude';}}catch(e){AIST='خطأ: '+e;}
 const EC={not_granted:'لم تسمح للصفحة باستخدام Claude. اسمح بذلك عند ظهور الطلب ثم أعد المحاولة.',rate_limited:'وصلت لحدّ الاستخدام حالياً. انتظر قليلاً ثم أعد المحاولة.',sampling_disabled:'الذكاء الاصطناعي غير متاح لحسابك.',refused:'تعذّرت معالجة هذا المحتوى. جرّب نصاً آخر.',prompt_too_large:'النص طويل جداً. قسّمه إلى أجزاء أصغر.',image_rejected:'الصورة غير مناسبة. جرّب صورة أخرى.',images_unavailable:'قراءة الصور غير متاحة في هذا العرض.',invalid_json:'لم يصل الاختبار بصيغة سليمة. أعد المحاولة.',empty_completion:'لم يصل أي رد. أعد المحاولة.',session_expired:'انتهت جلستك. سجّل الدخول من جديد ثم أعد المحاولة.'};
-const NOAI={toString(){return 'هذه الميزة تحتاج فتح الصفحة من داخل Claude وأنت مسجّل الدخول. [الحالة: '+AIST+']';}};
+const NOAI={toString(){return 'الميزات الذكية (التلخيص والتصوير والمساعد) تعمل فقط عند فتح التطبيق من داخل Claude وأنت مسجّل الدخول، ولا تتوفر في نسخة APK أو الأيقونة المثبّتة. باقي ميزات التطبيق تعمل بشكل طبيعي.';}};
 const aiErr=e=>((e&&EC[e.code])||'حدثت مشكلة مؤقتة في الخدمة. أعد المحاولة بعد قليل.')+' [رمز الخطأ: '+((e&&e.code)||'غير معروف')+']';
 const RULES_AR='أنت مساعد دراسي للطلاب. أجب بالعربية الفصحى المبسطة الواضحة. لا تخترع معلومات. إذا لم تكن متأكداً فقل ذلك. لا تستخدم رموز Markdown مثل ** أو # ؛ استخدم الشرطة - للنقاط.';
 const STY={short:['ملخص مختصر','لخّص الدرس في فقرة قصيرة (من 3 إلى 5 جمل) تحفظ المعنى الأساسي.'],medium:['ملخص متوسط','لخّص الدرس في ملخص متوسط منظم بفقرات قصيرة يحفظ كل الأفكار المهمة.'],detailed:['ملخص تفصيلي','اكتب ملخصاً تفصيلياً منظماً بعناوين فرعية، يغطي كل الأفكار والمعلومات المهمة دون حذف شيء أساسي.'],points:['أهم النقاط','استخرج أهم النقاط في قائمة نقطية واضحة.'],defs:['التعريفات والمصطلحات','استخرج التعريفات والمصطلحات المهمة واشرح كل واحد بجملة واضحة.'],qa:['أسئلة وأجوبة للمراجعة','حوّل الدرس إلى أسئلة وأجوبة للمراجعة.']};
@@ -778,7 +778,7 @@ V.about=()=>({t:'نبذة عن التطبيق',h:`<div style="text-align:center"
   ${P('هدف التطبيق','مساعدة الطالب على فهم دروسه، وتنظيم موادّه ومهامّه، والاستعداد للاختبارات.')}
   ${P('أهم الميزات','تلخيص الدروس بالذكاء الاصطناعي، وقراءة النص من صور صفحات الكتب، وإدارة المواد والملاحظات، واختبارات ذاتية، وخطة دراسة ومهام، ومساعد ذكي، ومؤقت دراسة، وإحصائيات تعتمد على نشاطك الفعلي.')}
   ${P('صاحب الفكرة والمشروع','Mohammed Zuhair<br>محمد زهير<br>للتواصل والواتساب: <a href="tel:+967778199566" dir="ltr" style="color:var(--blue);font-weight:800">+967778199566</a>')}
-  ${P('رقم الإصدار','71')}
+  ${P('رقم الإصدار','75')}
   ${P('إقرار بالاستعانة بالذكاء الاصطناعي','استُعين بأدوات الذكاء الاصطناعي في المساعدة على كتابة وتطوير هذا المشروع، وهو يستخدم أيضاً الذكاء الاصطناعي داخل ميزاته الذكية.')}`});
 V.privacy=()=>({t:'سياسة الخصوصية',h:`
   ${P('ما الذي يُخزَّن','المواد والملاحظات والملخصات المحفوظة والمهام وجلسات الدراسة ونتائج الاختبارات وسجل المؤقت ومحادثات المساعد (إن لم توقف حفظها) والإعدادات واسمك إن أدخلته. كلها تُحفظ في مساحة تخزين هذا المتصفح على جهازك، ولا يُنشأ لها حساب أو نسخة على خادم التطبيق.')}
@@ -786,7 +786,7 @@ V.privacy=()=>({t:'سياسة الخصوصية',h:`
   ${P('الصور','الصورة التي تلتقطها أو تختارها تبقى في ذاكرة الصفحة، ولا تُرسل إلا عندما تضغط «استخراج النص»، فتُرسل حينها إلى Claude لقراءة النص.')}
   ${P('الإحصاءات والتتبّع','لا تحتوي الصفحة على أدوات تحليلات أو إعلانات. تُحمَّل خطوط الصفحة من Google Fonts، وقد يرى مزوّد الخطوط طلب التحميل.')}
   ${P('نماذج التواصل والتقييم','ما تكتبه في «تواصل معنا» و«قيّم التطبيق» يُحفظ في هذا المتصفح فقط ولا يصل إلى أحد.')}
-  ${P('حذف بياناتك','يمكنك حذف أي عنصر بنفسك، أو حذف كل شيء من الإعدادات ثم «مسح كل البيانات». ومسح بيانات الموقع من المتصفح يحذفها أيضاً، وقد يحدث ذلك دون إنذار، فاحتفظ بنسخة مما يهمك.')}
+  ${P('حذف بياناتك','يمكنك حذف أي عنصر بنفسك، أو حذف كل شيء من الإعدادات ثم «مسح كل البيانات». ومسح بيانات التطبيق أو المتصفح يحذفها أيضاً، وقد يحدث ذلك دون إنذار، فاحتفظ بنسخة مما يهمك.')}
   ${P('التواصل','عند إعداد وسيلة تواصل رسمية ستظهر في صفحة «تواصل معنا». لا نعرض أي وسيلة لم تُفعَّل بعد.')}`});
 V.terms=()=>({t:'شروط الاستخدام',h:`
   ${P('الغرض التعليمي','التطبيق أداة مساعدة للدراسة والتنظيم، وليس بديلاً عن الكتاب المدرسي أو المعلّم.')}
@@ -3024,7 +3024,7 @@ const ALPHA=[['A a','آ قصيرة','ada (جزيرة)'],['B b','ب','baba (أب)
 const GRAM=[['ترتيب الجملة','الفعل يأتي في آخر الجملة: Ben kitap okuyorum = أنا أقرأ كتاباً (أنا كتاباً أقرأ).'],['لا مذكر ولا مؤنث','الضمير o يعني «هو» و«هي» معاً. ولا توجد أداة تعريف مثل «ال».'],['الضمائر','ben أنا • sen أنت • o هو/هي • biz نحن • siz أنتم • onlar هم.'],['الجمع','نضيف ler أو lar: ev → evler (بيوت)، kitap → kitaplar (كتب).'],['المضارع المستمر','نضيف iyor للفعل: geliyorum (أنا آتي الآن)، gidiyorum (أنا ذاهب).'],['النفي','نضيف me أو ma قبل زمن الفعل: gelmiyorum = لا آتي.'],['السؤال','نضيف mi/mı بعد الكلمة: Geliyor musun? = هل تأتي؟'],['الملكية','تُلحق اللاحقة بالاسم: ev → evim (بيتي)، evin (بيتك)، evi (بيته).'],['يوجد وليس يوجد','var = يوجد / عندي...، yok = لا يوجد: Kitabım var = عندي كتاب. Param yok = ليس عندي مال.'],['اللواحق بعد الاسم','de/da = في: evde (في البيت). den/dan = من: evden (من البيت).']];
 function speakTr(t,L){L=L||'tr';
   const ss=window.speechSynthesis;
-  if(!ss||typeof SpeechSynthesisUtterance==='undefined'){toast('متصفح هذا التطبيق لا يدعم النطق. جرّب فتح الرابط في Chrome');return;}
+  if(!ss||typeof SpeechSynthesisUtterance==='undefined'){toast('متصفح هذا التطبيق لا يدعم النطق. جهازك لا يدعم الصوت لهذه اللغة، ثبّت صوتها من إعدادات الهاتف');return;}
   const go=()=>{try{const vs=ss.getVoices()||[];const v=vs.find(x=>new RegExp('^'+L,'i').test(x.lang))||null;
     if(!v&&vs.length){toast('لا يوجد صوت '+(L==='en'?'إنجليزي':'تركي')+' في جهازك. ثبّت لغته من إعدادات الجهاز ← إدارة عامة ← اللغة ← تحويل النص إلى كلام');return;}
     const u=new SpeechSynthesisUtterance(t);u.lang=L==='en'?'en-US':'tr-TR';if(v)u.voice=v;u.rate=.85;
@@ -4240,9 +4240,9 @@ function homeGroups(allCards){const info={};allCards.forEach(c=>{info[c[2]]=c;})
 /* ===== دليل الاستخدام + جولة سريعة ===== */
 (function(){const T={'دليل الاستخدام':['User guide','Kullanım kılavuzu'],'جولة سريعة':['Quick tour','Hızlı tur'],'جديد هنا؟':['New here?','Yeni misin?'],'ابدأ الجولة':['Start the tour','Turu başlat'],'إخفاء':['Hide','Gizle'],'افتح':['Open','Aç'],'السابق':['Previous','Önceki'],'ابدأ الاستخدام':['Start using the app','Kullanmaya başla'],'تخطّي':['Skip','Geç'],'تعرّف على التطبيق في دقيقة واحدة.':['Get to know the app in one minute.','Uygulamayı bir dakikada tanı.']};for(const k in T){ED[k]=T[k][0];TRD[k]=T[k][1];}})();
 const GUIDE=[
- ['📝','لخّص درسك','الصق نص الدرس ويُنشئ لك ملخصاً قصيراً أو متوسطاً أو مفصّلاً، ويمكن إنشاء أسئلة منه.',['افتح «لخّص درسك» من الخدمات الذكية','الصق النص أو اكتبه','اختر طول الملخص ثم اضغط «لخّص»','احفظه في ملاحظاتك بزر «احفظ»'],'summarize','يحتاج إنترنت ويعمل داخل Claude بحسابك'],
- ['📷','صوّر درسك','صوّر صفحة من كتابك أو اختر صورة، فيستخرج التطبيق النص منها ثم تلخّصه.',['افتح «صوّر درسك»','التقط صورة أو اختر من المعرض','عدّل النص المستخرج إن لزم','اضغط «لخّص»'],'scan','يحتاج إنترنت ويعمل داخل Claude بحسابك'],
- ['🤖','المساعد الذكي','اسأله أي سؤال دراسي واشرح له ما لا تفهمه.',['افتح «المساعد الذكي»','اكتب سؤالك أو اختر اقتراحاً جاهزاً','أكمل الحوار بأسئلة إضافية'],'assistant','يحتاج إنترنت ويعمل داخل Claude بحسابك'],
+ ['📝','لخّص درسك','الصق نص الدرس ويُنشئ لك ملخصاً قصيراً أو متوسطاً أو مفصّلاً، ويمكن إنشاء أسئلة منه.',['افتح «لخّص درسك» من الخدمات الذكية','الصق النص أو اكتبه','اختر طول الملخص ثم اضغط «لخّص»','احفظه في ملاحظاتك بزر «احفظ»'],'summarize','يحتاج إنترنت، ويعمل عند فتح التطبيق من داخل Claude (لا يتوفر في نسخة APK)'],
+ ['📷','صوّر درسك','صوّر صفحة من كتابك أو اختر صورة، فيستخرج التطبيق النص منها ثم تلخّصه.',['افتح «صوّر درسك»','التقط صورة أو اختر من المعرض','عدّل النص المستخرج إن لزم','اضغط «لخّص»'],'scan','يحتاج إنترنت، ويعمل عند فتح التطبيق من داخل Claude (لا يتوفر في نسخة APK)'],
+ ['🤖','المساعد الذكي','اسأله أي سؤال دراسي واشرح له ما لا تفهمه.',['افتح «المساعد الذكي»','اكتب سؤالك أو اختر اقتراحاً جاهزاً','أكمل الحوار بأسئلة إضافية'],'assistant','يحتاج إنترنت، ويعمل عند فتح التطبيق من داخل Claude (لا يتوفر في نسخة APK)'],
  ['🎯','بنك الأسئلة والاختبارات','أسئلة اختيار من متعدد لكل مادة، تتغيّر في كل اختبار ولا تتكرر حتى تنتهي.',['افتح «بنك الأسئلة»','اختر المادة','أجب عن 10 أسئلة','راجع الأخطاء، فتُحفظ في دفتر الأخطاء'],'qbank',''],
  ['🌍','تعلّم التركية والإنجليزية','أكثر من 1000 كلمة لكل لغة مع النطق والجمل والقواعد، وبحث سريع، ودرس جديد كل يوم.',['افتح «اللغة التركية» أو «اللغة الإنجليزية»','اضغط «ابدأ درس اليوم» (10 كلمات + قاعدة + اختبار قصير)','في أي كلمة: نطق الكلمة، نطق الجملة، أضف بطاقة، أتقنتها','ابحث عن أي كلمة من مربع البحث'],'turkish','النطق يحتاج صوت اللغة مثبتاً في هاتفك'],
  ['🃏','بطاقات المراجعة','تكرار متباعد: البطاقات التي لا تعرفها تعود إليك قريباً، والتي تعرفها تتأخر.',['أضف بطاقة (سؤال وجواب) أو من كلمات اللغات','افتح «راجع البطاقات المستحقة الآن»','اضغط لإظهار الجواب ثم «عرفتها» أو «لم أعرفها»'],'cards',''],
@@ -4766,11 +4766,11 @@ const GCATS=[
  E('🎮','لعبة الذاكرة والقرعة والرسم والعدّ التنازلي','تسلية وأدوات سريعة بين الدروس.',['<b>لعبة الذاكرة</b>: اقلب بطاقتين وابحث عن المتطابقتين','<b>القرعة والقرار</b>: اكتب خياراتك واضغط «اختر لي»، أو اختر مادة لتدرسها','<b>لوحة الرسم</b>: ارسم بأصبعك بألوان مختلفة','<b>العدّ التنازلي</b>: الأيام المتبقية على أي مناسبة'],'memgame','')
 ]],
 ['🔐','الأدوات والأمان',[
- E('🔒','قفل التطبيق','رمز من 4 أرقام لحماية خصوصيتك.',['افتح <b>المزيد ← قفل التطبيق</b>','اكتب رمزاً من 4 أرقام مرتين واضغط <b>تفعيل القفل</b>','للفتح بالبصمة: اضغط <b>تفعيل البصمة</b> ثم ضع إصبعك (يحتاج بصمة مسجّلة في هاتفك والتطبيق مفتوحاً من رابط HTTPS)','لإلغائه: اكتب الرمز الحالي واضغط <b>إلغاء القفل</b>'],'applock','إذا نسيت الرمز فلن تفتح التطبيق إلا بمسح بياناته، فاحفظ نسخة احتياطية أولاً'),
+ E('🔒','قفل التطبيق','رمز من 4 أرقام لحماية خصوصيتك.',['افتح <b>المزيد ← قفل التطبيق</b>','اكتب رمزاً من 4 أرقام مرتين واضغط <b>تفعيل القفل</b>','للفتح بالبصمة: اضغط <b>تفعيل البصمة</b> ثم ضع إصبعك (يحتاج بصمة مسجّلة في هاتفك على جهاز يدعم ذلك)','لإلغائه: اكتب الرمز الحالي واضغط <b>إلغاء القفل</b>'],'applock','إذا نسيت الرمز فلن تفتح التطبيق إلا بمسح بياناته، فاحفظ نسخة احتياطية أولاً'),
  E('🔗','مراجعي ومصادري','احفظ الروابط المفيدة.',['اكتب العنوان والرابط والتصنيف','اضغط <b>احفظ المصدر</b>','اضغط <b>افتح</b> لفتح الرابط'],'refs',''),
  E('🧰','أدوات سريعة وطرق المذاكرة','محوّل وحدات، نسبة مئوية، رقم عشوائي، وطرق مذاكرة مجرّبة.',['<b>أدوات سريعة</b>: حوّل الوحدات واحسب النسب','<b>طرق المذاكرة</b>: 9 طرق بخطوات مثل بومودورو وفاينمان وكورنيل'],'tools','')
 ]]];
-const GFAQ=[['كيف أثبّت التطبيق على هاتفي؟','افتح رابط التطبيق في Chrome، ثم اضغط القائمة (⋮) واختر «التثبيت وإنشاء اختصار». سيظهر كأي تطبيق على شاشتك.'],['هل يعمل بدون إنترنت؟','نعم، كل الميزات تعمل بدون إنترنت ما عدا: التلخيص والتصوير والمساعد الذكي.'],['أين تُحفظ بياناتي؟','على هاتفك فقط. لا تُرفع لأي مكان. لذلك احفظ نسخة احتياطية من الإعدادات.'],['فقدت بياناتي، ما السبب؟','غالباً مسحت بيانات المتصفح أو حذفت التطبيق. استعدها من نسختك الاحتياطية إن وُجدت.'],['النطق لا يعمل','استخدم Chrome، وثبّت صوت اللغة من إعدادات «تحويل النص إلى كلام» في الهاتف، وتأكد أن الصوت مرتفع.'],['الصوت في «أصوات التركيز» لا يعمل','ارفع صوت الهاتف وتأكد أنه ليس صامتاً، ثم اضغط الصوت مرة أخرى. بعض الأجهزة توقف الصوت عند إطفاء الشاشة.'],['كيف أغيّر اللغة؟','من المزيد ← الإعدادات ← اللغة (العربية / Türkçe / English).'],['كيف أبدأ بشكل صحيح؟','1) أضف موادك  2) أضف جدولك واختباراتك  3) افتح «مهام اليوم» كل يوم  4) سجّل ما تتعلمه في «جدول المراجعة»  5) احفظ نسخة احتياطية أسبوعياً.']];
+const GFAQ=[['كيف أثبّت التطبيق على هاتفي؟','إن كنت تستخدم نسخة APK فهو مثبّت. وإن فتحته من المتصفح فاضغط القائمة (⋮) واختر «التثبيت» أو «إضافة إلى الشاشة الرئيسية».'],['هل يعمل بدون إنترنت؟','نعم، كل الميزات تعمل بدون إنترنت ما عدا: التلخيص والتصوير والمساعد الذكي.'],['أين تُحفظ بياناتي؟','على هاتفك فقط. لا تُرفع لأي مكان. لذلك احفظ نسخة احتياطية من الإعدادات.'],['فقدت بياناتي، ما السبب؟','غالباً مسحت بيانات المتصفح أو حذفت التطبيق. استعدها من نسختك الاحتياطية إن وُجدت.'],['النطق لا يعمل','استخدم Chrome، وثبّت صوت اللغة من إعدادات «تحويل النص إلى كلام» في الهاتف، وتأكد أن الصوت مرتفع.'],['الصوت في «أصوات التركيز» لا يعمل','ارفع صوت الهاتف وتأكد أنه ليس صامتاً، ثم اضغط الصوت مرة أخرى. بعض الأجهزة توقف الصوت عند إطفاء الشاشة.'],['كيف أغيّر اللغة؟','من المزيد ← الإعدادات ← اللغة (العربية / Türkçe / English).'],['كيف أبدأ بشكل صحيح؟','1) أضف موادك  2) أضف جدولك واختباراتك  3) افتح «مهام اليوم» كل يوم  4) سجّل ما تتعلمه في «جدول المراجعة»  5) احفظ نسخة احتياطية أسبوعياً.']];
 V.guide=()=>{const z=Z.gd||(Z.gd={q:''}),q=z.q.trim();
   const match=g=>!q||(g[1]+' '+g[2]+' '+g[3].join(' ')).replace(/<[^>]+>/g,'').includes(q);
   const card=(g,open)=>`<details class="card" style="padding:0" data-g="${g[4]}" ${(open||z.open===g[4])?'open':''}><summary style="list-style:none;cursor:pointer;padding:14px;display:flex;gap:10px;align-items:center"><span style="font-size:26px">${g[0]}</span><div style="flex:1;min-width:0"><b>${g[1]}</b><div class="mu sm">${g[2]}</div></div></summary><div style="padding:0 14px 14px"><div style="font-weight:800;margin:4px 0">الخطوات:</div><ol style="margin:0;padding-inline-start:22px;line-height:2">${g[3].map(x=>`<li>${x}</li>`).join('')}</ol>${g[5]?`<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bd,#eef)" class="sm">💡 ${g[5]}</div>`:''}${g[4]!=='home'?`<button class="btn" style="margin-top:10px" data-a="nav" data-v="${g[4]}">افتح هذه الميزة</button>`:''}</div></details>`;
@@ -7810,10 +7810,10 @@ async function bioAuth(){const x=X();if(!x.bio)return false;try{const r=await na
 async function bioReg(){try{const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'دَرْبي'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'student',displayName:'الطالب'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});return b64e(c.rawId);}catch(e){return null;}}
 const _alV=V.applock;
 V.applock=()=>{const r=_alV(),x=X();
-  const card=!x.lock?`<div class="card mu sm">🖐️ فعّل رمز القفل أولاً، ثم يمكنك إضافة فتح بالبصمة.</div>`:(!window.PublicKeyCredential||!bioAvail||(()=>{try{return window.self!==window.top;}catch(e){return true;}})())?`<div class="card mu sm">🖐️ الفتح بالبصمة لا يعمل داخل صفحة Claude. افتح التطبيق من رابط GitHub (https://mohamedzohir985-prog.github.io/AI-Study/) في Chrome أو من أيقونته المثبّتة، وتأكد أن بصمة الإصبع مفعّلة في إعدادات هاتفك، ثم عُد هنا وفعّلها.</div>`:
+  const card=!x.lock?`<div class="card mu sm">🖐️ فعّل رمز القفل أولاً، ثم يمكنك إضافة فتح بالبصمة.</div>`:(!window.PublicKeyCredential||!bioAvail||(()=>{try{return window.self!==window.top;}catch(e){return true;}})())?`<div class="card mu sm">🖐️ الفتح بالبصمة غير متاح في هذا الوضع. جرّبه في نسخة التطبيق المثبّتة على هاتفك، وتأكد أن بصمة الإصبع مفعّلة في إعدادات الهاتف.</div>`:
   `<div class="card"><div class="fx"><span style="font-size:30px">🖐️</span><div style="flex:1"><b>الفتح بالبصمة</b><div class="mu sm">${x.bio?'مفعّل: ستُطلب بصمتك عند فتح التطبيق، ويبقى الرمز احتياطاً.':'افتح التطبيق بلمسة إصبع بدل كتابة الرمز.'}</div></div></div><button class="btn ${x.bio?'ghost':''}" style="margin-top:10px" data-a="${x.bio?'bioOff':'bioOn'}">${x.bio?'إيقاف البصمة':'تفعيل البصمة'}</button></div>`;
   return{t:r.t,h:r.h.replace('<div class="card mu sm">⚠️',card+'<div class="card mu sm">⚠️')};};
-Object.assign(ACT,{bioOn:async()=>{let fr=false;try{fr=window.self!==window.top;}catch(e){fr=true;}if(fr){toast('البصمة لا تعمل داخل صفحة Claude. افتح التطبيق من رابط GitHub أو من الأيقونة المثبّتة على هاتفك');return;}const id=await bioReg();if(!id){toast('لم يتم تفعيل البصمة. تأكد من إعداد بصمة في هاتفك');return;}X().bio=id;save();toast('تم تفعيل الفتح بالبصمة');render();},bioOff:()=>{delete X().bio;save();toast('أُوقفت البصمة');render();}});
+Object.assign(ACT,{bioOn:async()=>{let fr=false;try{fr=window.self!==window.top;}catch(e){fr=true;}if(fr){toast('البصمة غير متاحة على هذا الجهاز أو في هذا الوضع. استخدم الرمز السري');return;}const id=await bioReg();if(!id){toast('لم يتم تفعيل البصمة. تأكد من إعداد بصمة في هاتفك');return;}X().bio=id;save();toast('تم تفعيل الفتح بالبصمة');render();},bioOff:()=>{delete X().bio;save();toast('أُوقفت البصمة');render();}});
 
 /* ===== جدول المدرسة (الحصص السبع) مع اختيار أيام العطلة ===== */
 const SCD=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
@@ -8158,7 +8158,7 @@ const DET={
  wgame:'تعلّم الإنجليزية باللعب. «تخمين الحروف»: يظهر المعنى بالعربية وتخمّن الكلمة حرفاً حرفاً (6 أخطاء مسموحة). «رتّب الحروف»: رتّب الحروف المبعثرة لتكوّن الكلمة. كل إجابة صحيحة 3 نقاط وتُنطق الكلمة.',
  sticky:'للأفكار السريعة. اكتب الملاحظة، اختر لونها، واضغط «أضف». ثبّت المهمة منها بالدبوس 📍 لتبقى في الأعلى.',
  rewards:'نظام تحفيز: ضع مكافآت تحبها (ساعة ألعاب، وجبة...) بسعر بالنقاط. تكسب النقاط من المهام والتحديات والمراجعة وألعاب الكلمات، وتستبدلها عندما يكفي رصيدك. صرف النقاط لا يخفض مستواك.',
- applock:'يحمي خصوصيتك برمز من 4 أرقام يُطلب عند فتح التطبيق وبعد غيابك دقيقة. يمكنك إضافة الفتح بالبصمة (تعمل من رابط GitHub أو الأيقونة المثبتة وليس من داخل Claude). تنبيه: إذا نسيت الرمز لا يُفتح التطبيق إلا بمسح بياناته، فاحفظ نسخة احتياطية.',
+ applock:'يحمي خصوصيتك برمز من 4 أرقام يُطلب عند فتح التطبيق وبعد غيابك دقيقة. يمكنك إضافة الفتح بالبصمة (تحتاج بصمة مسجّلة في هاتفك). تنبيه: إذا نسيت الرمز لا يُفتح التطبيق إلا بمسح بياناته، فاحفظ نسخة احتياطية.',
  refs:'احفظ الروابط التي تحتاجها في دراستك (شروحات، فيديوهات، مواقع) مع تصنيف وملاحظة، وافتحها بضغطة واحدة. صنّفها بالمادة لتجدها بسرعة.',
  tools:'أدوات جاهزة: محوّل وحدات (طول، وزن، وقت، بيانات، حرارة)، حاسبة نسبة مئوية (كم يساوي % من رقم، كم نسبة رقم من آخر، نسبة التغيّر)، ورقم عشوائي بين رقمين.',
  heat:'خريطة بصرية لأيام دراستك في آخر 15 أسبوعاً: كل مربع يوم، وكلما اشتد لونه زادت الدقائق. تعرض ساعاتك وأيامك المتتالية وأفضل يوم ومتوسطك لكل يوم من الأسبوع. هدفها أن لا تكسر السلسلة.',
@@ -8459,7 +8459,7 @@ async function qLoad(n){const z=qS();z.err='';z.sel=null;const c=qCache(n);if(c)
    try{const j=await qFetch('https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number='+n);const A=fix(j.verses.map(v=>v.text_uthmani));if(A.length!==QC[n-1])throw new Error('count');
     let T=A.map(()=>'');try{const t=await qFetch('https://api.quran.com/api/v4/quran/tafsirs/16?chapter_number='+n);if(t.tafsirs&&t.tafsirs.length===A.length)T=t.tafsirs.map(x=>String(x.text||'').replace(/<[^>]*>/g,''));}catch(_){}
     const d={a:A,t:T,rt:n>=1&&[2,3,4,5,8,9,13,22,24,33,47,48,49,55,57,58,59,60,61,62,63,64,65,66,76,98,99,110].includes(n)?'Medinan':'Meccan'};qCache(n,d);z.data=d;}
-   catch(e2){z.err='تعذّر تحميل السورة ('+why+' / '+String(e2&&e2.message||e2)+'). تأكد من اتصالك بالإنترنت. إن كنت داخل Claude فالاتصال الخارجي محجوب هنا، فافتح نسخة GitHub أو التطبيق المثبّت. تُحفظ كل سورة بعد أول قراءة فتُقرأ بدون إنترنت.';}}
+   catch(e2){z.err='تعذّر تحميل السورة ('+why+' / '+String(e2&&e2.message||e2)+'). تأكد من اتصالك بالإنترنت. تُحفظ كل سورة بعد أول قراءة فتُقرأ بدون إنترنت.';}}
   z.load=false;if(R.v==='quran')render();}
 const JZ=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
 V.quran=()=>{const z=qS(),x=X();
@@ -8815,7 +8815,7 @@ return`<div class="card"><b>🌍 قائمة الدول والعواصم (تعم�
 const wmInfo=n=>WMN[n]||{a:n,c:'—',k:''};
 function wmMapHtml(){const z=wm();
   if(z.st==='load')return'<div class="card" style="text-align:center">⏳ جارٍ تحميل خريطة الدول التفصيلية (مرة واحدة فقط)...</div>';
-  if(!z.d)return wmFallback()+`<div class="card" style="line-height:1.9;color:var(--fg)">لم تُحمَّل الخريطة التفصيلية بعد. تحتاج إنترنت مرة واحدة، ثم تُحفظ فتعمل بدون إنترنت. ${z.st==='err'?`<b style="color:#d33">تعذّر التحميل الآن (${esc(z.why||'')}).</b> (داخل Claude يُحجب الاتصال الخارجي، فافتح نسخة GitHub.)`:''}<button class="btn" style="margin-top:8px" data-a="wmRetry">تحميل الخريطة</button></div><div class="mu sm" style="margin:6px 0">خريطة القارات المبسّطة (تعمل بدون إنترنت):</div><svg viewBox="-180 -90 360 180" style="width:100%;background:#cfe8ff;border-radius:10px"><g transform="scale(1,-1)">${Object.entries(MAPC).map(([n,[d]])=>`<path d="${d}" fill="#8fcf8f" stroke="#4a8a4a" stroke-width=".6"/>`).join('')}</g></svg>`;
+  if(!z.d)return wmFallback()+`<div class="card" style="line-height:1.9;color:var(--fg)">لم تُحمَّل الخريطة التفصيلية بعد. تحتاج إنترنت مرة واحدة، ثم تُحفظ فتعمل بدون إنترنت. ${z.st==='err'?`<b style="color:#d33">تعذّر التحميل الآن (${esc(z.why||'')}).</b>`:''}<button class="btn" style="margin-top:8px" data-a="wmRetry">تحميل الخريطة</button></div><div class="mu sm" style="margin:6px 0">خريطة القارات المبسّطة (تعمل بدون إنترنت):</div><svg viewBox="-180 -90 360 180" style="width:100%;background:#cfe8ff;border-radius:10px"><g transform="scale(1,-1)">${Object.entries(MAPC).map(([n,[d]])=>`<path d="${d}" fill="#8fcf8f" stroke="#4a8a4a" stroke-width=".6"/>`).join('')}</g></svg>`;
   const s=z.sel,I=s!=null?wmInfo(z.d[s][0]):null;
   const list=z.q.trim()?z.d.map((x,i)=>[i,wmInfo(x[0]).a,x[0]]).filter(a=>a[1].includes(z.q.trim())||a[2].toLowerCase().includes(z.q.trim().toLowerCase())).slice(0,8):[];
   const qz=z.quiz;
@@ -9060,7 +9060,7 @@ ACT.rcDel=async d=>{try{const db=await idb();db.transaction('r','readwrite').obj
 window.rcFix=a=>{if(a.duration===Infinity||isNaN(a.duration)){a.currentTime=1e101;a.addEventListener('timeupdate',function f(){a.removeEventListener('timeupdate',f);a.currentTime=0},{once:true})}};
 rcLoad();
 /* تذكيرات */
-V.remind=()=>{const r=X().rm||{on:false,t:'18:00',m:'حان وقت المذاكرة 📚'};return{t:'تذكير المذاكرة',h:`<div class="card"><b>⏰ تذكير يومي</b><div class="mu sm" style="line-height:1.9">يصلك إشعار في الوقت المحدد يومياً. ملاحظة: التطبيق يعمل كموقع، فيصل التذكير عندما يكون التطبيق مفتوحاً أو في الخلفية.</div>
+V.remind=()=>{const r=X().rm||{on:false,t:'18:00',m:'حان وقت المذاكرة 📚'};return{t:'تذكير المذاكرة',h:`<div class="card"><b>⏰ تذكير يومي</b><div class="mu sm" style="line-height:1.9">يصلك إشعار في الوقت المحدد يومياً. ملاحظة: يصل التذكير عندما يكون التطبيق مفتوحاً أو في الخلفية، وقد لا يصل إن أُغلق تماماً.</div>
 <label style="display:block;margin:10px 0">الوقت: <input type="time" value="${r.t}" onchange="window.rmSet('t',this.value)" style="padding:8px;border-radius:8px"></label>
 <label style="display:block;margin:10px 0">الرسالة: <input value="${esc(r.m)}" onchange="window.rmSet('m',this.value)" style="width:100%;padding:8px;border-radius:8px"></label>
 <button class="btn" data-a="rmTog">${r.on?'🔕 إيقاف التذكير':'🔔 تفعيل التذكير'}</button></div>`}};
@@ -9085,7 +9085,7 @@ V.home=function(){const r=_h.apply(this,arguments);if(!r||typeof r.h!=='string')
 const _sh2=setHdr;setHdr=function(title,o){o=o||{};if(R.v==='home'){o=Object.assign({},o,{actions:(o.actions||'')+`<button class="ib" data-a="nav" data-v="appinfo" aria-label="عن دَرْبي" style="padding:0">${LOGO(34)}</button>`})}return _sh2(title,o)};
 /* شرح التطبيق */
 const F=[['📚','المواد والمكتبة','مكتبة مواد كاملة: جغرافيا (خريطة العالم)، رياضيات، فيزياء، كيمياء، أحياء، فلك، تاريخ، عربي، إنجليزي، حاسوب، قرآن، تربية إسلامية، مع جداول وقوانين.'],['🕌','القرآن الكريم','المصحف مع التفسير والاستماع والعلامات وإكمال القراءة.'],['🌐','اللغات','دورة تركية وإنجليزية من الصفر، قواميس، كلمات، قواعد، ونطق صوتي.'],['🧠','الذكاء','مساعد ذكي، تلخيص، تصوير مسائل، بنك أسئلة واختبارات.'],['✅','التنظيم','مهام وواجبات، جدول حصص، اختبارات، خطة دراسة، عادات، مؤقت تركيز.'],['📊','المتابعة','درجاتي، المعدل التراكمي، إحصائيات، مستواي وإنجازاتي، تقرير أسبوعي.'],['🧮','الأدوات','آلة حاسبة علمية، حاسبة الدرجة، أدوات سريعة، قاموسي.'],['🌿','حياتي','أذكار، تنفس، مصروفي، مزاجي، أولوياتي، ألعاب ذهنية.'],['💾','أمان بياناتك','نسخ احتياطي كملف، بحث شامل، تسجيل المحاضرات.'],['⏰','التذكير','إشعارات تذكّرك بواجباتك واختباراتك وعاداتك اليومية.']];
-V.appinfo=()=>({t:'عن دَرْبي',h:`<div class="card" style="text-align:center">${LOGO(120)}<div style="margin:10px 0">${WORD(96)}</div><div class="mu" style="line-height:1.9">«دَرْبي» تطبيق عربي متكامل يرافقك في طريق الدراسة والحياة: ينظّم واجباتك واختباراتك وجدولك، ويعلّمك اللغات والمواد من الصفر، ويراجع معك بالبطاقات والاختبارات، ويذكّرك بما عليك كل يوم. اسمه «دَرْبي» لأنه طريقك من أول خطوة حتى تحقق هدفك. يعمل على هاتفك بلا إنترنت في معظم ميزاته (ما عدا نص القرآن وحدود الخريطة عند أول تحميل)، ولا يرسل بياناتك لأي جهة، فهي تبقى على جهازك وتستطيع حفظ نسخة منها في ملف. صاحب الفكرة والمشروع: محمد عبدالغني زهير.</div></div>`+F.map(a=>`<div class="card" style="display:flex;gap:12px;align-items:flex-start"><div style="font-size:28px">${a[0]}</div><div><b>${a[1]}</b><div class="mu sm" style="line-height:1.8">${a[2]}</div></div></div>`).join('')+`<div class="card"><b>🚀 كيف تبدأ؟</b><div class="mu" style="line-height:2">1. أضف واجباتك واختباراتك.<br>2. فعّل «تذكير المذاكرة» من الملحقات.<br>3. افتح «المواد» لتراجع.<br>4. تابع تقدمك في الإحصائيات.</div></div><button class="btn" data-a="hlpGuide">📖 دليل المستخدم الكامل</button><button class="btn sec" style="margin-top:8px" data-a="nav" data-v="remind">⏰ إعداد التذكيرات</button>`});
+V.appinfo=()=>({t:'عن دَرْبي',h:`<div class="card" style="text-align:center">${LOGO(120)}<div style="margin:10px 0">${WORD(96)}</div><div class="mu" style="line-height:1.9">«دَرْبي» تطبيق عربي متكامل يرافقك في طريق الدراسة والحياة: ينظّم واجباتك واختباراتك وجدولك، ويعلّمك اللغات والمواد من الصفر، ويراجع معك بالبطاقات والاختبارات، ويذكّرك بما عليك كل يوم. اسمه «دَرْبي» لأنه طريقك من أول خطوة حتى تحقق هدفك. يعمل على هاتفك بلا إنترنت في معظم ميزاته (ما عدا تحميل المصحف وحدود الخريطة أول مرة)، ولا يرسل بياناتك لأي جهة، فهي تبقى على جهازك وتستطيع حفظ نسخة منها في ملف. صاحب الفكرة والمشروع: محمد عبدالغني زهير.</div></div>`+F.map(a=>`<div class="card" style="display:flex;gap:12px;align-items:flex-start"><div style="font-size:28px">${a[0]}</div><div><b>${a[1]}</b><div class="mu sm" style="line-height:1.8">${a[2]}</div></div></div>`).join('')+`<div class="card"><b>🚀 كيف تبدأ؟</b><div class="mu" style="line-height:2">1. أضف واجباتك واختباراتك.<br>2. فعّل «تذكير المذاكرة» من الملحقات.<br>3. افتح «المواد» لتراجع.<br>4. تابع تقدمك في الإحصائيات.</div></div><button class="btn" data-a="hlpGuide">📖 دليل المستخدم الكامل</button><button class="btn sec" style="margin-top:8px" data-a="nav" data-v="remind">⏰ إعداد التذكيرات</button>`});
 /* إشعارات ذكية */
 const dflt=()=>({on:false,t:'18:00',t2:'07:30',m:'حان وقت المذاكرة 📚',morning:true});
 const rm=()=>{const x=X();x.rm=Object.assign(dflt(),x.rm||{});return x.rm};
@@ -9262,7 +9262,7 @@ const swF=ms=>{const s=Math.floor(ms/1000),c=Math.floor(ms%1000/10);return Strin
 ACT.swGo=()=>{if(swI){clearInterval(swI);swT+=Date.now()-swS;swI=0}else{swS=Date.now();swI=setInterval(()=>{const e=$$('swd');if(!e){clearInterval(swI);swT+=Date.now()-swS;swI=0;return}e.textContent=swF(swT+Date.now()-swS)},50)}render()};ACT.swRs=()=>{clearInterval(swI);swI=0;swT=0;render()};
 /* حقوق النشر + التنزيل */
 V.copyright=()=>({t:'حقوق النشر والتنزيل',h:`<div class="card" style="line-height:2"><b>© ${new Date().getFullYear()} دَرْبي — جميع الحقوق محفوظة</b><div class="mu">فكرة ومشروع: <b>محمد عبدالغني زهير</b><br>للتواصل: <a href="tel:+967778199566">+967778199566</a></div></div>
-<div class="card" style="line-height:2"><b>📜 شروط الاستخدام</b><div class="mu sm">• التطبيق مجاني للاستخدام الشخصي والتعليمي.<br>• لا يجوز نسخ التطبيق أو بيعه أو نشره باسم آخر أو إزالة اسم صاحبه دون إذن كتابي.<br>• يمكنك مشاركة رابطه مع أصدقائك بحرية.<br>• المحتوى التعليمي للمراجعة والاسترشاد، وصاحب التطبيق غير مسؤول عن أي خطأ، فتأكد من المصادر الرسمية.</div></div>
+<div class="card" style="line-height:2"><b>📜 شروط الاستخدام</b><div class="mu sm">• التطبيق مجاني للاستخدام الشخصي والتعليمي.<br>• لا يجوز نسخ التطبيق أو بيعه أو نشره باسم آخر أو إزالة اسم صاحبه دون إذن كتابي.<br>• يمكنك مشاركة التطبيق مع أصدقائك بحرية.<br>• المحتوى التعليمي للمراجعة والاسترشاد، وصاحب التطبيق غير مسؤول عن أي خطأ، فتأكد من المصادر الرسمية.</div></div>
 <div class="card" style="line-height:2"><b>🔒 الخصوصية</b><div class="mu sm">بياناتك (المهام، الدرجات، الملاحظات، المصروف...) تُحفظ على جهازك فقط ولا تُرسل لأي خادم. يمكنك حفظ نسخة احتياطية في ملف أو مسح كل شيء من الإعدادات.</div></div>
 <div class="card" style="line-height:2"><b>🙏 مصادر خارجية</b><div class="mu sm">• نص القرآن والتفسير: خدمة alquran.cloud (ومصحف quran.com احتياطاً).<br>• تلاوة الشيخ مشاري العفاسي: islamic.network.<br>• خريطة العالم: Natural Earth (مجال عام) عبر world-atlas.</div></div>
 <div class="card"><b>⬇️ تنزيل التطبيق</b><div class="mu sm" style="line-height:1.9;margin:6px 0">ثبّت «دَرْبي» على شاشة هاتفك ليعمل كتطبيق مستقل وبدون إنترنت.</div><button class="btn" data-a="pwaInst">📲 تثبيت التطبيق</button><div class="mu sm" style="margin-top:8px;line-height:1.9" id="pwaH">أندرويد (Chrome): القائمة ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>آيفون (Safari): زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</div></div>
@@ -9509,7 +9509,7 @@ async function pLoad(n){const z=pz();n=Math.max(1,Math.min(604,n));z.s='pg';z.pn
   const d=j.data.ayahs.map(a=>[a.surah.number,a.numberInSurah,a.text,a.juz]);pc(n,d);z.pd=d;}
  catch(e1){try{const j=await qFetch('https://api.quran.com/api/v4/quran/verses/uthmani?page_number='+n);
   const d=j.verses.map(v=>{const k=v.verse_key.split(':');return[+k[0],+k[1],v.text_uthmani,v.juz_number||0];});pc(n,d);z.pd=d;}
-  catch(e2){z.perr='تعذّر تحميل الصفحة. تحتاج إنترنت مرة واحدة لكل صفحة، وبعدها تُحفظ. إن كنت داخل Claude فالاتصال محجوب، فافتح نسخة GitHub.';}}
+  catch(e2){z.perr='تعذّر تحميل الصفحة. تحتاج إنترنت مرة واحدة لكل صفحة، وبعدها تُحفظ.';}}
  z.pl=false;if(R.v==='quran')render();}
 const pCnt=()=>{let c=0;for(let i=1;i<=604;i++)if(pc(i))c++;return c;};
 async function pFind(s,a){const z=pz();{const F=await window.qfGet();if(F&&F.s[s-1]&&F.s[s-1][a-1]){pLoad(F.s[s-1][a-1][1]);return;}}z.pl=true;z.s='pg';z.pd=null;render();
@@ -9697,7 +9697,7 @@ V.quran=function(){const z=qS(),x=X();
  if(r&&typeof r.h==='string'&&z.s==='pg'){// جعل الآيات قابلة للنقر + بطاقة الآية
   r=Object.assign({},r,{h:r.h.replace(/<span data-notr>([^<]*)<\/span> <span style="color:#C8921B;font-size:(\d+)px">﴿([^﴾]*)﴾<\/span> /g,(m,tx,fs,num)=>m)});}
  if(r&&typeof r.h==='string'&&z.s==null){const dn=x.qfd||QF;
-  const card=`<div class="card" style="border:2px solid #2e9e6a;line-height:1.9;text-align:center">${z.dl==='go'?'⏳ جارٍ تحميل المصحف كاملاً (حوالي 3 ميغابايت)...':dn?'✅ <b>المصحف محمّل بالكامل</b> — يعمل بدون إنترنت (قراءة وبحث وتفسير)':`<b>⬇️ حمّل المصحف كاملاً مرة واحدة</b><div class="mu sm">بعدها يعمل كل شيء بدون إنترنت: السور والصفحات والتفسير والبحث.</div>${z.dl==='err'?`<div style="color:#d33;font-size:13px">تعذّر التحميل (${esc(z.dlm||'')}). تأكد من الإنترنت. داخل Claude الاتصال محجوب؛ افتح نسخة GitHub.</div>`:''}<button class="btn" style="margin-top:6px" data-a="qfDown">تحميل المصحف الآن</button>`}</div><button class="btn ghost" style="margin:8px 0" data-a="qsOpenS">🔍 البحث في القرآن</button>`;
+  const card=`<div class="card" style="border:2px solid #2e9e6a;line-height:1.9;text-align:center">${z.dl==='go'?'⏳ جارٍ تحميل المصحف كاملاً (حوالي 3 ميغابايت)...':dn?'✅ <b>المصحف محمّل بالكامل</b> — يعمل بدون إنترنت (قراءة وبحث وتفسير)':`<b>⬇️ حمّل المصحف كاملاً مرة واحدة</b><div class="mu sm">بعدها يعمل كل شيء بدون إنترنت: السور والصفحات والتفسير والبحث.</div>${z.dl==='err'?`<div style="color:#d33;font-size:13px">تعذّر التحميل (${esc(z.dlm||'')}). تأكد من الإنترنت.</div>`:''}<button class="btn" style="margin-top:6px" data-a="qfDown">تحميل المصحف الآن</button>`}</div><button class="btn ghost" style="margin:8px 0" data-a="qsOpenS">🔍 البحث في القرآن</button>`;
   r=Object.assign({},r,{h:r.h.replace('<div class="grid2"',card+'<div class="grid2"')});}
  return r;};
 const _pa=ACT;
@@ -9887,6 +9887,277 @@ setInterval(()=>{try{const c=document.getElementById('tpClk');if(c){const n=new 
 const REL={planner:['tasks','exams','timetable','remind','habits','focus'],tasks:['planner','exams','subjects','habits'],exams:['planner','tasks','qbank','cards','subjects'],timetable:['planner','school','tasks'],school:['timetable','planner','subjects'],habits:['planner','remind','tasks'],cards:['srev','qbank','course','exams'],srev:['cards','qbank'],qbank:['cards','exams','subjects'],quran:['wird','tasbih','remind'],wird:['quran','tasbih','remind'],tasbih:['quran','wird'],course:['turkish','enlang','cards','remind'],turkish:['course','cards','enlang'],enlang:['course','cards','turkish'],library:['search','notes','cards','scicalc'],notes:['library','search','cards'],expense:['reports','remind','calc'],remind:['planner','tasks','habits','exams'],focus:['planner','tasks','stats'],stats:['planner','focus','grades'],grades:['stats','exams','subjects'],subjects:['tasks','exams','grades','library'],search:['library','notes','tasks']};
 const LB={planner:'منظّم الوقت',tasks:'الواجبات',exams:'الاختبارات',timetable:'جدول الحصص',school:'جدول المدرسة',habits:'العادات',cards:'البطاقات',srev:'المراجعة المتباعدة',qbank:'بنك الأسئلة',quran:'القرآن',wird:'وردي',tasbih:'المسبحة',course:'الدورات',turkish:'التركية',enlang:'الإنجليزية',library:'المكتبة',notes:'الملاحظات',expense:'مصروفي',reports:'التقارير',remind:'الإشعارات',focus:'مؤقت التركيز',stats:'الإحصائيات',grades:'درجاتي',subjects:'المواد',search:'البحث',calc:'الحاسبة',scicalc:'الآلة العلمية'};
 Object.keys(REL).forEach(k=>{const f=V[k];if(typeof f!=='function'||f.__rel)return;const w=function(){const r=f.apply(this,arguments);if(!r||typeof r.h!=='string')return r;const L=REL[k].filter(v=>typeof V[v]==='function'&&v!==k);if(!L.length)return r;return Object.assign({},r,{h:r.h+`<div class="card" style="margin-top:14px"><b>🔗 مرتبط بهذه الميزة</b><div class="fx" style="gap:6px;flex-wrap:wrap;margin-top:8px">${L.map(v=>`<button class="chip" data-a="nav" data-v="${v}">${LB[v]||v}</button>`).join('')}</div></div>`});};w.__rel=1;V[k]=w;});
+})();
+
+/* v68: أدوات شاملة لكل ميزة */
+(function(){
+const EX=['home','settings','guide','tour','quran','appinfo','copyright'];
+const X1=()=>{const x=X();x.vn=x.vn||{};x.vf=x.vf||[];x.vu=x.vu||{};x.vt=x.vt||{};return x;};
+let last='';
+const bump=k=>{if(last===k)return;last=k;const x=X1();x.vu[k]=(x.vu[k]||0)+1;save();};
+Object.keys(V).forEach(k=>{if(EX.includes(k))return;const f=V[k];if(typeof f!=='function'||f.__tl)return;
+ const w=function(){const r=f.apply(this,arguments);if(!r||typeof r.h!=='string')return r;const x=X1();bump(k);x.vt[k]=r.t||k;
+  const fav=x.vf.includes(k),n=x.vn[k]||'',u=x.vu[k]||1;
+  const box=`<details class="card" style="margin-top:14px"><summary style="cursor:pointer;font-weight:800">🧰 أدوات هذه الميزة</summary><div style="margin-top:10px;line-height:1.9"><div class="mu sm">فتحتها <b>${u}</b> مرة</div>
+  <div class="fx" style="gap:6px;flex-wrap:wrap;margin:8px 0"><button class="chip" data-a="vnFav" data-v="${k}">${fav?'★ في مفضلتي':'☆ أضف لمفضلتي (الرئيسية)'}</button><button class="chip" data-a="vnCopy">📋 نسخ محتوى الصفحة</button><button class="chip" data-a="vnShare">📤 مشاركة</button></div>
+  <label class="mu sm">📝 ملاحظاتي عن هذه الميزة</label><textarea data-vn="${k}" rows="3" placeholder="اكتب أي شيء تريد تذكّره هنا" style="width:100%;box-sizing:border-box;border-radius:10px;padding:10px;font-size:16px;margin-top:4px">${esc(n)}</textarea>
+  <label class="mu sm" style="display:block;margin-top:8px">⏰ ذكّرني بفتح هذه الميزة يومياً</label><div class="fx" style="gap:6px"><input id="vnT" type="time" value="18:00" style="min-height:44px;border-radius:10px;padding:0 10px;font-size:16px"><button class="chip" data-a="vnRem" data-v="${k}">إضافة التذكير</button></div></div></details>`;
+  return Object.assign({},r,{h:r.h+box});};w.__tl=1;V[k]=w;});
+document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||!el.dataset.vn)return;X1().vn[el.dataset.vn]=el.value;save();});
+Object.assign(ACT,{vnFav:d=>{const x=X1(),i=x.vf.indexOf(d.v);if(i<0){x.vf.push(d.v);toast('أُضيفت إلى مفضلتك في الرئيسية');}else x.vf.splice(i,1);save();render();},
+ vnCopy:()=>{copy((document.getElementById('main')||document.body).innerText.slice(0,6000));},
+ vnShare:async()=>{const t=(document.getElementById('main')||document.body).innerText.slice(0,3000);try{if(navigator.share)await navigator.share({title:'دَرْبي',text:t});else copy(t);}catch(e){}},
+ vnRem:d=>{const e=document.getElementById('vnT'),x=X1(),nt=x.nt=x.nt||{};nt.cu=nt.cu||[];nt.c=nt.c||{};nt.l=nt.l||{};nt.cu.push({id:uid(),t:'افتح «'+(x.vt[d.v]||d.v)+'»',time:e.value||'18:00',date:'',days:[],on:true});nt.on=nt.on;save();toast('أُضيف التذكير. فعّل الإشعارات من «الإشعارات والتذكيرات»');}});
+// الرئيسية: مفضلتي + الأكثر استخداماً
+const fh=V.home;V.home=function(){const r=fh.apply(this,arguments);if(!r||typeof r.h!=='string')return r;const x=X1();
+ const top=Object.keys(x.vu).filter(k=>V[k]&&x.vu[k]>=2&&!EX.includes(k)).sort((a,b)=>x.vu[b]-x.vu[a]).slice(0,6);
+ const fv=x.vf.filter(k=>V[k]);if(!fv.length&&!top.length)return r;
+ const btn=k=>`<button class="chip" data-a="nav" data-v="${k}">${(typeof FEMO!=='undefined'&&FEMO[k])||'•'} ${esc(x.vt[k]||k)}</button>`;
+ const row=`<div class="card" style="margin:8px 0">${fv.length?`<b>⭐ مفضلتي</b><div class="fx" style="gap:6px;flex-wrap:wrap;margin:6px 0 8px">${fv.map(btn).join('')}</div>`:''}${top.length?`<b>🔥 الأكثر استخداماً</b><div class="fx" style="gap:6px;flex-wrap:wrap;margin-top:6px">${top.map(btn).join('')}</div>`:''}</div>`;
+ let i=r.h.indexOf('دليل الاستخدام');if(i>=0){const j=r.h.indexOf('</div>',i);if(j>=0)return Object.assign({},r,{h:r.h.slice(0,j+6)+row+r.h.slice(j+6)});}
+ return Object.assign({},r,{h:row+r.h});};
+})();
+
+/* v69: رحلة الاستخدام الكاملة مرتبة */
+(function(){
+const J=[
+['🚀 اليوم الأول: الإعداد (10 دقائق)',[
+ ['أضف موادك الدراسية','كل شيء يرتبط بالمواد: المهام والاختبارات والدرجات.','subjects'],
+ ['أدخل جدول حصصك','جدول المدرسة أو الجامعة ليعرف التطبيق أوقاتك المشغولة.','timetable'],
+ ['أضف مواعيد اختباراتك','يبدأ العدّ التنازلي، ويضيف المنظّم مراجعاتها تلقائياً.','exams'],
+ ['أضف واجباتك الحالية','اكتب المهمة وموعدها وأولويتها.','tasks'],
+ ['اضبط منظّم الوقت','من «إعداداتي»: وقت يومك وذروة نشاطك والصلاة والوجبات، ثم «مواعيدي الثابتة».','planner'],
+ ['فعّل الإشعارات','اختر ما يهمك من 19 نوع تذكير، واسمح للتطبيق بالإشعارات.','remind'],
+ ['حمّل المصحف (مرة واحدة)','بعدها تقرأ القرآن وتبحث فيه بدون إنترنت.','quran'],
+ ['احفظ أول نسخة احتياطية','حتى لا تضيع بياناتك إن غيّرت الجهاز أو مسحت التطبيق.','backup']]],
+['☀️ كل يوم: روتين 15 دقيقة',[
+ ['الصباح: افتح «روتيني اليومي»','خطوات جاهزة للصباح والنهار والمساء مع علامات إنجاز.','routine'],
+ ['اضغط «نظّم يومي» في منظّم الوقت','يوزّع مهامك على وقتك مع استراحات، ثم تابع تبويب «الآن».','planner'],
+ ['أثناء الدراسة: مؤقت التركيز','جلسة 25 أو 50 دقيقة بلا مشتتات، وعلّم ما أنجزته.','focus'],
+ ['المساء: راجع بطاقاتك ودرس لغتك','10 دقائق للبطاقات ودرس صغير في الدورات.','cards'],
+ ['قبل النوم: مراجعة يومك','في المنظّم تبويب «مراجعة يومي» وسجّل مصروفك.','planner']]],
+['🗓️ كل أسبوع',[
+ ['نظّم أسبوعك القادم','من المنظّم: «نظّم أسبوعي» ثم تبويب «الأسبوع».','planner'],
+ ['راجع إنجازك وأهدافك','تبويب «أهدافي» و«تقرير» يوضحان التزامك وتوزيع ساعاتك.','planner'],
+ ['خذ نسخة احتياطية','مرة أسبوعياً على الأقل.','backup']]],
+['🎓 قبل الاختبارات',[
+ ['أنشئ خطة مراجعة','المنظّم ← «خطة امتحان»: اكتب مواضيعه فيقسّمها على الأيام.','planner'],
+ ['تدرّب ببنك الأسئلة','أسئلة لكل مادة وتُحفظ أخطاؤك في دفتر الأخطاء.','qbank'],
+ ['ثبّت بالبطاقات والمراجعة المتباعدة','المعلومات الصعبة تُراجع في مواعيد ذكية.','srev']]],
+['🌍 تعلّم اللغات (التركية والإنجليزية)',[
+ ['ابدأ من الأبجدية ثم القواعد','في «الدورات» اختر اللغة، وابدأ من أول درس ثم تدرّج بالترتيب.','course'],
+ ['كرّر المفردات بالصوت','اضغط 🔊 ورددها، ثم اختبر نفسك في نهاية كل درس (60% للنجاح).','course']]],
+['✨ نصائح لاستخدام أفضل',[
+ ['اضبط حجم العرض','من ⚙️ الإعدادات: صغير/وسط/كبير وعرض التطبيق.','settings'],
+ ['أدوات كل ميزة','في أسفل كل شاشة: مفضلتي، ملاحظاتي، تذكير يومي، ومشاركة.','home'],
+ ['ابحث عن أي شيء','البحث العام يجد المواد والملاحظات والمهام معاً.','gsearch']]]];
+const JR=()=>{const x=X();x.jr=x.jr||{};return x.jr;};
+V.journey=function(){const jr=JR();let n=0,d=0;J.forEach((g,gi)=>g[1].forEach((s,si)=>{n++;if(jr[gi+'_'+si])d++;}));
+ return{t:'رحلة الاستخدام الكاملة',h:`<div class="card" style="text-align:center"><div style="font-size:34px">🧭</div><b>دليلك المرتب لاستخدام دَرْبي</b><div class="mu sm" style="margin:4px 0 8px">اتبع الخطوات بالترتيب وعلّم ما أنجزته.</div><div style="height:10px;border-radius:5px;background:var(--soft);overflow:hidden"><div style="height:100%;width:${Math.round(d/n*100)}%;background:#2e9e6a"></div></div><div class="mu sm" style="margin-top:4px">${d} من ${n} خطوة</div></div>
+ ${J.map((g,gi)=>`<div style="margin:14px 0 6px;font-weight:800;font-size:17px">${g[0]}</div>${g[1].map((s,si)=>`<div class="card"><div class="fx" style="gap:10px;align-items:flex-start"><button class="chip" aria-pressed="${!!jr[gi+'_'+si]}" data-a="jrTog" data-v="${gi}_${si}" style="min-width:44px">${jr[gi+'_'+si]?'✓':(si+1)}</button><div style="flex:1;min-width:0"><b>${s[0]}</b><div class="mu sm" style="line-height:1.8;margin:2px 0 6px">${s[1]}</div>${typeof V[s[2]]==='function'?`<button class="chip" data-a="nav" data-v="${s[2]}">افتح ▶</button>`:''}</div></div></div>`).join('')}`).join('')}
+ <div class="card mu sm" style="line-height:1.9;margin-top:12px">ملاحظة: الميزات الذكية (التلخيص والتصوير والمساعد) تعمل فقط عند فتح التطبيق من داخل Claude. أما بقية الميزات فتعمل في نسخة APK والأيقونة المثبّتة بشكل كامل.</div>`};};
+ACT.jrTog=d=>{const j=JR();j[d.v]=!j[d.v];save();render();};
+DET.journey='رحلة الاستخدام: خطوات مرتبة من الإعداد الأول إلى الروتين اليومي والأسبوعي والاستعداد للاختبارات وتعلّم اللغات. اضغط «افتح ▶» للذهاب للميزة وعلّم الخطوة بعد إنجازها.';
+if(!MORE_ITEMS.some(a=>a[2]==='journey'))MORE_ITEMS.unshift(['رحلة الاستخدام (ابدأ هنا)','book','journey']);
+FEMO.journey='🧭';
+HOME_GROUPS.forEach(g=>{if(g[0]==='الدراسة'&&!g[2].includes('journey'))g[2].unshift('journey');});
+{const fh=V.home;V.home=function(){const r=fh.apply(this,arguments);if(!r||typeof r.h!=='string')return r;const jr=JR();const d=Object.values(jr).filter(Boolean).length;
+ const btn=`<button class="btn" style="margin:8px 0;background:linear-gradient(135deg,#C8921B,#e6b94a);color:#1a1200" data-a="nav" data-v="journey">🧭 ${d?'تابع رحلة الاستخدام ('+d+' خطوة)':'ابدأ من هنا: دليل الاستخدام المرتب'}</button>`;
+ let i=r.h.indexOf('دليل الاستخدام');if(i>=0){const j=r.h.indexOf('</div>',i);if(j>=0)return Object.assign({},r,{h:r.h.slice(0,j+6)+btn+r.h.slice(j+6)});}
+ return Object.assign({},r,{h:btn+r.h});};}
+})();
+
+/* v70: توسعة مصروفي */
+(function(){
+const G=id=>document.getElementById(id);
+const cu=()=>X().exc||'ريال';
+const num=n=>(Math.round(n*100)/100).toLocaleString('en');
+const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const mshift=(k,n)=>{let[y,m]=k.split('-').map(Number);m+=n;while(m>12){m-=12;y++}while(m<1){m+=12;y--}return y+'-'+String(m).padStart(2,'0')};
+const mlab=k=>MN[+k.slice(5)-1]+' '+k.slice(0,4);
+const XE=()=>{const x=X();x.xe=x.xe||{};const e=x.xe;e.w=e.w||[];e.rc=e.rc||[];e.bl=e.bl||[];e.sh=e.sh||[];e.ch=e.ch||{};return e;};
+const EZ=()=>Z.ex;
+const TABS=[['x_wal','💼 محافظي'],['x_rc','🔁 المتكررة'],['x_bl','🧾 الفواتير'],['x_an','📈 تحليلات'],['x_r','⚖️ 50/30/20'],['x_sp','➗ تقسيم فاتورة'],['x_ca','🧮 حاسبات'],['x_ch','🏅 تحديات'],['x_sh','🛒 التسوق'],['x_ti','💡 نصائح']];
+const NEED=['🏠 سكن','🏥 صحة','🎓 رسوم دراسة','💡 فواتير','🚌 مواصلات','📱 اتصالات','🍔 طعام'];
+const dim=k=>new Date(+k.slice(0,4),+k.slice(5),0).getDate();
+// تسجيل المتكررة تلقائياً
+function runRec(){try{const e=XE(),t=tkey(),m=t.slice(0,7),dd=+t.slice(8);let ch=0;
+ e.rc.forEach(r=>{if(!r.on)return;if(r.f==='m'){if(r.last!==m&&dd>=Math.min(r.day,dim(m))){exL().push({id:uid(),k:r.k,a:r.a,n:r.n+' (متكرر)',c:r.c,d:m+'-'+String(Math.min(r.day,dim(m))).padStart(2,'0'),t:'00:00'});r.last=m;ch=1;}}
+  else if(r.f==='w'){const w=new Date().getDay();if(r.last!==t&&w===r.day){exL().push({id:uid(),k:r.k,a:r.a,n:r.n+' (متكرر)',c:r.c,d:t,t:'00:00'});r.last=t;ch=1;}}
+  else if(r.f==='d'){if(r.last!==t){exL().push({id:uid(),k:r.k,a:r.a,n:r.n+' (متكرر)',c:r.c,d:t,t:'00:00'});r.last=t;ch=1;}}});
+ if(ch)save();}catch(x){}}
+setTimeout(runRec,1500);
+const orig=V.expense;
+V.expense=function(){const z=EZ()||(Z.ex={}),e=XE(),c=cu();runRec();
+ const bar=`<div class="chips" style="margin-bottom:8px;flex-wrap:wrap">${TABS.map(a=>`<button class="chip" aria-pressed="${z.tab===a[0]}" data-a="exTab" data-v="${a[0]}">${a[1]}</button>`).join('')}</div>`;
+ if(!z.tab||!z.tab.startsWith('x_')){const r=orig.apply(this,arguments);return r&&typeof r.h==='string'?Object.assign({},r,{h:bar+r.h}):r;}
+ const L=exL(),m=tkey().slice(0,7),ML=L.filter(x=>x.d.slice(0,7)===m),sum=(A,k)=>A.filter(x=>x.k===k).reduce((a,x)=>a+x.a,0);
+ let b='';
+ if(z.tab==='x_wal'){const tot=e.w.reduce((a,w)=>a+w.b,0);const goals=(X().exg||[]).reduce((a,g)=>a+(g.saved||0),0),debt=(X().exd||[]).filter(d=>!d.paid).reduce((a,d)=>a+(d.k==='on'?-d.a:d.a),0);
+  b=`<div class="card" style="text-align:center"><div class="mu sm">إجمالي محافظك</div><b style="font-size:30px;color:var(--blue)">${num(tot)} ${c}</b></div>
+  <div class="card"><b>➕ محفظة / حساب جديد</b><div class="fx" style="gap:6px;margin-top:6px"><input id="wN" placeholder="الاسم (نقد، بنك، محفظة...)" style="${inpS};flex:2"><input id="wB" type="number" placeholder="الرصيد" style="${inpS};flex:1"></div><button class="btn" data-a="xwAdd">إضافة</button></div>
+  ${e.w.map(w=>`<div class="card"><div class="fx"><b style="flex:1">💼 ${esc(w.n)}</b><b>${num(w.b)} ${c}</b></div><div class="fx" style="gap:6px;margin-top:8px"><input id="wa${w.id}" type="number" placeholder="مبلغ" style="${inpS};flex:1;margin:0"><button class="chip" data-a="xwAdj" data-v="${w.id}|1">＋ إيداع</button><button class="chip" data-a="xwAdj" data-v="${w.id}|-1">－ سحب</button><button class="chip" data-a="xwRm" data-v="${w.id}">🗑️</button></div></div>`).join('')}
+  ${e.w.length>1?`<div class="card"><b>🔄 تحويل بين المحافظ</b><div class="fx" style="gap:6px;margin-top:6px"><select id="tfF" style="${inpS};flex:1">${e.w.map(w=>`<option value="${w.id}">${esc(w.n)}</option>`).join('')}</select><span>←</span><select id="tfT" style="${inpS};flex:1">${e.w.map(w=>`<option value="${w.id}">${esc(w.n)}</option>`).join('')}</select></div><input id="tfA" type="number" placeholder="المبلغ" style="${inpS}"><button class="btn" data-a="xwTf">تحويل</button></div>`:''}
+  <div class="card" style="line-height:2"><b>🏦 صافي ثروتك</b><div class="mu sm">المحافظ ${num(tot)} + المدخرات في الأهداف ${num(goals)} ${debt?(debt>0?'− ديون عليك ':'+ ديون لك ')+num(Math.abs(debt)):''}</div><b style="font-size:20px">${num(tot+goals-debt)} ${c}</b></div>`;}
+ else if(z.tab==='x_rc'){const F={m:'شهري',w:'أسبوعي',d:'يومي'},DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  b=`<div class="mu sm" style="margin-bottom:8px">راتب، إيجار، اشتراك... يُسجَّل تلقائياً في موعده عند فتح التطبيق.</div><div class="card"><input id="rN" placeholder="الاسم (راتب، إنترنت...)" style="${inpS}"><div class="fx" style="gap:6px"><input id="rA" type="number" placeholder="المبلغ" style="${inpS};flex:1"><select id="rK" style="${inpS};flex:1"><option value="out">مصروف</option><option value="in">دخل</option></select></div><div class="fx" style="gap:6px"><select id="rF" style="${inpS};flex:1"><option value="m">شهري</option><option value="w">أسبوعي</option><option value="d">يومي</option></select><input id="rD" type="number" min="1" max="31" placeholder="يوم الشهر/رقم اليوم(0-6)" style="${inpS};flex:1"></div><select id="rC" style="${inpS}">${EXC.map(x=>`<option>${x}</option>`).join('')}</select><button class="btn" data-a="xrAdd">إضافة</button></div>
+  ${e.rc.map(r=>`<div class="card fx"><div style="flex:1"><b>${r.k==='in'?'💵':'🔁'} ${esc(r.n)}</b><div class="mu sm">${num(r.a)} ${c} • ${F[r.f]}${r.f==='m'?' (يوم '+r.day+')':r.f==='w'?' ('+DN[r.day]+')':''} • ${r.c}</div></div><button class="chip" aria-pressed="${r.on}" data-a="xrOn" data-v="${r.id}">${r.on?'مفعّل':'متوقف'}</button><button class="chip" data-a="xrRm" data-v="${r.id}">🗑️</button></div>`).join('')}`;}
+ else if(z.tab==='x_bl'){const t=tkey(),dd=+t.slice(8);
+  b=`<div class="mu sm" style="margin-bottom:8px">فواتيرك الشهرية مع تنبيه قبل الاستحقاق.</div><div class="card"><input id="bN" placeholder="اسم الفاتورة (كهرباء، إنترنت...)" style="${inpS}"><div class="fx" style="gap:6px"><input id="bA" type="number" placeholder="المبلغ" style="${inpS};flex:1"><input id="bD" type="number" min="1" max="31" placeholder="يوم الاستحقاق" style="${inpS};flex:1"></div><button class="btn" data-a="xbAdd">إضافة</button></div>
+  ${e.bl.map(x=>{const paid=x.p===m,left=x.d-dd;return`<div class="card" style="${paid?'opacity:.6':left<0?'border:2px solid #d33':left<=3?'border:2px solid #e0a82b':''}"><div class="fx"><div style="flex:1"><b>🧾 ${esc(x.n)}</b><div class="mu sm">${num(x.a)} ${c} • يوم ${x.d} ${paid?'• ✅ مدفوعة هذا الشهر':left<0?'• ⚠️ متأخرة '+(-left)+' يوم':left===0?'• اليوم!':'• بعد '+left+' يوم'}</div></div></div><div class="fx" style="gap:6px;margin-top:8px;flex-wrap:wrap"><button class="chip" data-a="xbPay" data-v="${x.id}">${paid?'↩️ تراجع':'✓ دفعتها (تسجَّل مصروفاً)'}</button><button class="chip" data-a="xbRem" data-v="${x.id}">⏰ ذكّرني قبل 2 يوم</button><button class="chip" data-a="xbRm" data-v="${x.id}">🗑️</button></div></div>`;}).join('')}
+  <div class="card" style="text-align:center"><div class="mu sm">إجمالي الفواتير غير المدفوعة هذا الشهر</div><b>${num(e.bl.filter(x=>x.p!==m).reduce((a,x)=>a+x.a,0))} ${c}</b></div>`;}
+ else if(z.tab==='x_an'){const months=[...Array(6)].map((_,i)=>mshift(m,i-5));const data=months.map(k=>{const A=L.filter(x=>x.d.slice(0,7)===k);return[k,sum(A,'in'),sum(A,'out')];});const mx=Math.max(1,...data.map(a=>Math.max(a[1],a[2])));
+  const dd=+tkey().slice(8),out=sum(ML,'out'),proj=out/dd*dim(m),avg=out/dd;const dow=[0,0,0,0,0,0,0];ML.filter(x=>x.k==='out').forEach(x=>dow[new Date(x.d+'T12:00:00').getDay()]+=x.a);const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];const wi=dow.indexOf(Math.max(...dow));
+  const top=ML.filter(x=>x.k==='out').sort((a,b)=>b.a-a.a).slice(0,5);const days=new Set(ML.filter(x=>x.k==='out').map(x=>x.d)).size;
+  const q=(z.q||'').trim(),F=q?L.filter(x=>(x.n||'').includes(q)||x.c.includes(q)||String(x.a)===q).slice(-30).reverse():[];
+  b=`<div class="grid2" style="gap:8px"><div class="card" style="text-align:center"><div class="mu sm">متوسط الإنفاق اليومي</div><b>${num(avg)} ${c}</b></div><div class="card" style="text-align:center"><div class="mu sm">توقع مصروف الشهر</div><b style="color:${(X().exb&&proj>X().exb)?'#d33':'var(--blue)'}">${num(proj)} ${c}</b></div><div class="card" style="text-align:center"><div class="mu sm">أيام بلا إنفاق</div><b>${dd-days} من ${dd}</b></div><div class="card" style="text-align:center"><div class="mu sm">أكثر يوم إنفاقاً</div><b>${dow[wi]?DN[wi]:'—'}</b></div></div>
+  <div class="card"><b>📅 آخر 6 أشهر</b>${data.map(a=>`<div style="margin:8px 0"><div class="mu sm">${mlab(a[0])}</div><div style="height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin-top:3px"><div style="height:100%;width:${Math.round(a[1]/mx*100)}%;background:#2e9e6a"></div></div><div style="height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin-top:3px"><div style="height:100%;width:${Math.round(a[2]/mx*100)}%;background:#e0562b"></div></div><div class="mu sm">دخل ${num(a[1])} • مصروف ${num(a[2])}</div></div>`).join('')}</div>
+  <div class="card"><b>🔝 أكبر 5 مصروفات هذا الشهر</b>${top.length?top.map(x=>`<div class="fx" style="margin-top:6px"><span style="flex:1">${esc(x.n||x.c)} <span class="mu sm">${x.d.slice(5)}</span></span><b>${num(x.a)}</b></div>`).join(''):'<div class="mu sm">لا شيء</div>'}</div>
+  <div class="card"><b>🔍 ابحث في عملياتك</b><input id="exQ" value="${esc(z.q||'')}" placeholder="كلمة أو فئة أو مبلغ" style="${inpS};margin-top:6px"><button class="btn ghost" data-a="xaQ">بحث</button>${F.map(x=>`<div class="fx" style="margin-top:6px"><span style="flex:1">${x.k==='in'?'💵':'💸'} ${esc(x.n||x.c)} <span class="mu sm">${x.d}</span></span><b>${num(x.a)}</b></div>`).join('')}</div>`;}
+ else if(z.tab==='x_r'){const inc=sum(ML,'in'),I=z.ri||inc;const nd=ML.filter(x=>x.k==='out'&&NEED.includes(x.c)).reduce((a,x)=>a+x.a,0),wn=sum(ML,'out')-nd,sv=Math.max(0,inc-sum(ML,'out'));
+  const row=(n,p,act)=>`<div class="card"><div class="fx"><b style="flex:1">${n} (${p}%)</b><b>${num(I*p/100)} ${c}</b></div><div style="height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin:6px 0"><div style="height:100%;width:${Math.min(100,Math.round(I?act/(I*p/100)*100:0))}%;background:${act>I*p/100?'#d33':'#2e9e6a'}"></div></div><div class="mu sm">الفعلي هذا الشهر: ${num(act)} ${c}</div></div>`;
+  b=`<div class="card" style="line-height:1.9">قاعدة 50/30/20: <b>50%</b> للاحتياجات (سكن، فواتير، طعام، مواصلات)، <b>30%</b> للرغبات، <b>20%</b> للادخار.<input id="rI" type="number" value="${I||''}" placeholder="دخلك الشهري" style="${inpS};margin-top:8px"><button class="btn ghost" data-a="xrI">احسب</button></div>${row('🏠 الاحتياجات',50,nd)}${row('🎮 الرغبات',30,wn)}${row('💰 الادخار',20,sv)}`;}
+ else if(z.tab==='x_sp'){const T=+z.st||0,P=Math.max(1,+z.sp||2),tip=+z.sti||0,tax=+z.sx||0,tot=T*(1+tip/100+tax/100);
+  b=`<div class="card"><b>➗ تقسيم الفاتورة</b><input id="sT" type="number" value="${z.st||''}" placeholder="إجمالي الفاتورة" style="${inpS};margin-top:6px"><div class="fx" style="gap:6px"><input id="sP" type="number" value="${z.sp||2}" placeholder="عدد الأشخاص" style="${inpS};flex:1"><input id="sTi" type="number" value="${z.sti||''}" placeholder="بقشيش %" style="${inpS};flex:1"><input id="sX" type="number" value="${z.sx||''}" placeholder="ضريبة %" style="${inpS};flex:1"></div><button class="btn" data-a="xsCalc">احسب</button></div>
+  <div class="card" style="text-align:center"><div class="mu sm">الإجمالي بعد الإضافات</div><b style="font-size:24px">${num(tot)} ${c}</b><div class="mu sm" style="margin-top:8px">نصيب كل شخص</div><b style="font-size:30px;color:var(--blue)">${num(tot/P)} ${c}</b></div>`;}
+ else if(z.tab==='x_ca'){const s=z.ca||{};
+  const sv=s.sa&&s.sm?s.sa/s.sm:0,ln=(()=>{const a=+s.la,n=+s.ln,r=(+s.lr||0)/1200;if(!(a>0&&n>0))return 0;return r?a*r/(1-Math.pow(1+r,-n)):a/n;})(),cv=(+s.ca||0)*(+s.cr||0);
+  const dly=(()=>{const t=tkey(),d=+t.slice(8),o=sum(ML,'out'),bal=e.w.reduce((a,w)=>a+w.b,0);return o?Math.floor(bal/(o/d)):0;})();
+  b=`<div class="card"><b>🎯 كم أدّخر شهرياً لهدف؟</b><div class="fx" style="gap:6px;margin-top:6px"><input id="cSa" type="number" value="${s.sa||''}" placeholder="مبلغ الهدف" style="${inpS};flex:1"><input id="cSm" type="number" value="${s.sm||''}" placeholder="عدد الأشهر" style="${inpS};flex:1"></div><button class="btn ghost" data-a="xcCalc">احسب</button>${sv?`<div style="margin-top:6px"><b>${num(sv)} ${c}</b> شهرياً (${num(sv/30)} يومياً)</div>`:''}</div>
+  <div class="card"><b>🏦 القرض / التقسيط</b><div class="fx" style="gap:6px;margin-top:6px"><input id="cLa" type="number" value="${s.la||''}" placeholder="مبلغ القرض" style="${inpS};flex:1"><input id="cLn" type="number" value="${s.ln||''}" placeholder="الأشهر" style="${inpS};flex:1"><input id="cLr" type="number" value="${s.lr||''}" placeholder="فائدة سنوية %" style="${inpS};flex:1"></div><button class="btn ghost" data-a="xcCalc">احسب</button>${ln?`<div style="margin-top:6px">القسط الشهري: <b>${num(ln)} ${c}</b> • الإجمالي: <b>${num(ln*s.ln)}</b></div>`:''}</div>
+  <div class="card"><b>💱 تحويل عملة (بسعر تدخله)</b><div class="fx" style="gap:6px;margin-top:6px"><input id="cCa" type="number" value="${s.ca||''}" placeholder="المبلغ" style="${inpS};flex:1"><input id="cCr" type="number" value="${s.cr||''}" placeholder="سعر الصرف" style="${inpS};flex:1"></div><button class="btn ghost" data-a="xcCalc">حوّل</button>${cv?`<div style="margin-top:6px">= <b>${num(cv)}</b></div>`:''}</div>
+  <div class="card" style="text-align:center"><b>⏳ كم يوماً يكفيك رصيد محافظك؟</b><div style="font-size:28px;font-weight:800;color:var(--blue);margin-top:6px">${dly||'—'} يوم</div><div class="mu sm">بحسب متوسط إنفاقك هذا الشهر</div></div>`;}
+ else if(z.tab==='x_ch'){const CH=[['d30','تحدي الادخار 30 يوماً (ادخر رقم اليوم)',30],['w52','تحدي 52 أسبوعاً (ادخر رقم الأسبوع)',52],['ns','تحدي «يوم بلا إنفاق» (14 يوماً)',14]];
+  b=CH.map(a=>{const st=e.ch[a[0]]||[];const tot=a[0]==='ns'?0:st.reduce((s,i)=>s+i,0);return`<div class="card"><b>🏅 ${a[1]}</b><div class="mu sm">أنجزت ${st.length} من ${a[2]}${a[0]!=='ns'?' • مدّخر '+num(tot)+' '+c:''}</div><div class="fx" style="gap:5px;flex-wrap:wrap;margin-top:8px">${[...Array(a[2])].map((_,i)=>`<button class="chip" aria-pressed="${st.includes(i+1)}" data-a="xhT" data-v="${a[0]}|${i+1}" style="min-width:38px;padding:6px">${i+1}</button>`).join('')}</div></div>`;}).join('');}
+ else if(z.tab==='x_sh'){const tot=e.sh.reduce((a,s)=>a+s.p,0),done=e.sh.filter(s=>s.d).reduce((a,s)=>a+s.p,0);
+  b=`<div class="card"><b>🛒 قائمة التسوق</b><div class="fx" style="gap:6px;margin-top:6px"><input id="sN" placeholder="الصنف" style="${inpS};flex:2"><input id="sPr" type="number" placeholder="السعر" style="${inpS};flex:1"></div><button class="btn" data-a="xsAdd">إضافة</button></div>
+  ${e.sh.map(s=>`<div class="card fx" style="${s.d?'opacity:.55':''}"><button class="chip" aria-pressed="${!!s.d}" data-a="xsTog" data-v="${s.id}">${s.d?'✓':'○'}</button><span style="flex:1">${esc(s.n)}</span><b>${num(s.p)}</b><button class="chip" data-a="xsRm" data-v="${s.id}">🗑️</button></div>`).join('')}
+  <div class="card" style="text-align:center">المجموع <b>${num(tot)} ${c}</b> • المشترى <b>${num(done)}</b> • المتبقي <b>${num(tot-done)}</b>${done?'<br><button class="btn" style="margin-top:8px" data-a="xsPost">📥 سجّل المشتريات كمصروف تسوق</button>':''}</div>`;}
+ else{const T=['حدّد ميزانية شهرية واكتبها في تبويب «الميزانية» وراقبها أسبوعياً.','ادّخر أولاً ثم أنفق: حوّل جزءاً من دخلك للادخار فور استلامه.','قاعدة 24 ساعة: انتظر يوماً قبل أي شراء غير ضروري.','سجّل كل مصروف صغير؛ القهوة اليومية قد تساوي مبلغاً كبيراً بنهاية الشهر.','ابنِ صندوق طوارئ يغطي 3 إلى 6 أشهر من مصاريفك.','سدّد الديون ذات الفائدة الأعلى أولاً.','قارن الأسعار قبل الشراء وانتظر العروض للأشياء الكبيرة.','راجع اشتراكاتك كل 3 أشهر وألغِ ما لا تستخدمه.','لا تدّخر ما يتبقى بعد الإنفاق، بل أنفق ما يتبقى بعد الادخار.'];
+  b=T.map((t,i)=>`<div class="card"><b>💡 ${i+1}.</b> <span style="line-height:1.9">${t}</span></div>`).join('');}
+ return{t:'مصروفي',h:bar+b};};
+const ID=(id)=>+(G(id)&&G(id).value)||0;
+const W=id=>XE().w.find(w=>w.id===id);
+Object.assign(ACT,{
+ xwAdd:()=>{const n=G('wN').value.trim();if(!n){toast('اكتب الاسم');return;}XE().w.push({id:uid(),n,b:ID('wB')});save();render();},
+ xwAdj:d=>{const[i,s]=d.v.split('|'),w=W(i),a=ID('wa'+i);if(!(a>0)){toast('اكتب المبلغ');return;}w.b+=a*(+s);save();render();},
+ xwRm:d=>ask('حذف المحفظة؟',()=>{const e=XE();e.w=e.w.filter(x=>x.id!==d.v);save();render();},'حذف'),
+ xwTf:()=>{const f=W(G('tfF').value),t=W(G('tfT').value),a=ID('tfA');if(!f||!t||f===t||!(a>0)){toast('اختر محفظتين مختلفتين ومبلغاً');return;}f.b-=a;t.b+=a;save();toast('تم التحويل');render();},
+ xrAdd:()=>{const n=G('rN').value.trim(),a=ID('rA');if(!n||!(a>0)){toast('اكتب الاسم والمبلغ');return;}const f=G('rF').value;XE().rc.push({id:uid(),n,a,k:G('rK').value,f,day:+G('rD').value||(f==='m'?1:0),c:G('rC').value,on:true,last:''});save();toast('أُضيفت. ستُسجَّل تلقائياً في موعدها');render();runRec();},
+ xrOn:d=>{const r=XE().rc.find(x=>x.id===d.v);r.on=!r.on;save();render();},xrRm:d=>{const e=XE();e.rc=e.rc.filter(x=>x.id!==d.v);save();render();},
+ xbAdd:()=>{const n=G('bN').value.trim(),a=ID('bA'),d=ID('bD');if(!n||!(a>0)||d<1||d>31){toast('أكمل الاسم والمبلغ ويوم الاستحقاق');return;}XE().bl.push({id:uid(),n,a,d,p:''});save();render();},
+ xbPay:d=>{const x=XE().bl.find(b=>b.id===d.v),m=tkey().slice(0,7);if(x.p===m){x.p='';const L=exL(),i=L.map(e=>e.bid===x.id+m).lastIndexOf(true);if(i>=0)L.splice(i,1);}else{x.p=m;exL().push({id:uid(),k:'out',a:x.a,n:'فاتورة: '+x.n,c:'💡 فواتير',d:tkey(),t:'00:00',bid:x.id+m});}save();render();},
+ xbRm:d=>{const e=XE();e.bl=e.bl.filter(x=>x.id!==d.v);save();render();},
+ xbRem:d=>{const x=XE().bl.find(b=>b.id===d.v),t=new Date();let dt=new Date(t.getFullYear(),t.getMonth(),x.d-2);if(dt<new Date(t.getFullYear(),t.getMonth(),t.getDate()))dt=new Date(t.getFullYear(),t.getMonth()+1,x.d-2);const nt=X().nt=X().nt||{};nt.cu=nt.cu||[];nt.cu.push({id:uid(),t:'فاتورة '+x.n+' تستحق بعد يومين ('+x.a+')',time:'09:00',date:ymd(dt),days:[],on:true});save();toast('سيذكّرك '+ymd(dt)+'. فعّل الإشعارات من مركز الإشعارات');},
+ xaQ:()=>{EZ().q=G('exQ').value;render();},xrI:()=>{EZ().ri=ID('rI');render();},
+ xsCalc:()=>{const z=EZ();z.st=ID('sT');z.sp=ID('sP')||2;z.sti=ID('sTi');z.sx=ID('sX');render();},
+ xcCalc:()=>{const z=EZ();z.ca=Object.assign({},z.ca,{});const s=z.ca;[['sa','cSa'],['sm','cSm'],['la','cLa'],['ln','cLn'],['lr','cLr'],['ca','cCa'],['cr','cCr']].forEach(a=>{if(G(a[1]))s[a[0]]=G(a[1]).value;});render();},
+ xhT:d=>{const[k,n]=d.v.split('|'),e=XE();e.ch[k]=e.ch[k]||[];const i=e.ch[k].indexOf(+n);if(i<0)e.ch[k].push(+n);else e.ch[k].splice(i,1);save();render();},
+ xsAdd:()=>{const n=G('sN').value.trim();if(!n){toast('اكتب الصنف');return;}XE().sh.push({id:uid(),n,p:ID('sPr'),d:false});save();render();},
+ xsTog:d=>{const s=XE().sh.find(x=>x.id===d.v);s.d=!s.d;save();render();},xsRm:d=>{const e=XE();e.sh=e.sh.filter(x=>x.id!==d.v);save();render();},
+ xsPost:()=>{const e=XE(),D=e.sh.filter(s=>s.d);const tot=D.reduce((a,s)=>a+s.p,0);if(!tot){toast('أضف أسعاراً للأصناف المشتراة');return;}exL().push({id:uid(),k:'out',a:tot,n:'تسوق: '+D.map(s=>s.n).slice(0,4).join('، '),c:'🛒 تسوق',d:tkey(),t:'00:00'});e.sh=e.sh.filter(s=>!s.d);save();toast('سُجّل كمصروف تسوق');render();}});
+})();
+
+/* v71: مواقيت الصلاة والقبلة + تتبع المنهج + متتبع الوقت + مصفوفة القرارات */
+(function(){
+const G=id=>document.getElementById(id);
+const X2=()=>{const x=X();x.pr=x.pr||{};x.sy=x.sy||{};x.tt=x.tt||{log:[],run:null,cust:[]};x.dm=x.dm||[];return x;};
+// ===== مواقيت الصلاة =====
+const CITIES=[['صنعاء',15.3694,44.191],['عدن',12.7855,45.0187],['تعز',13.5795,44.0209],['الحديدة',14.7979,42.954],['إب',13.9759,44.1709],['المكلا',14.5425,49.1242],['مأرب',15.4543,45.326],['ذمار',14.5427,44.4051],['سيئون',15.9433,48.7872],['مكة',21.4225,39.8262],['المدينة',24.4686,39.6142],['الرياض',24.7136,46.6753],['جدة',21.4858,39.1925],['الدمام',26.4207,50.0888],['أبها',18.2164,42.5053],['القاهرة',30.0444,31.2357],['الإسكندرية',31.2001,29.9187],['دبي',25.2048,55.2708],['أبوظبي',24.4539,54.3773],['الدوحة',25.2854,51.531],['المنامة',26.2285,50.586],['مسقط',23.5859,58.4059],['الكويت',29.3759,47.9774],['عمّان',31.9454,35.9284],['القدس',31.7683,35.2137],['دمشق',33.5138,36.2765],['بغداد',33.3152,44.3661],['بيروت',33.8938,35.5018],['الخرطوم',15.5007,32.5599],['الرباط',34.0209,-6.8416],['الجزائر',36.7538,3.0588],['تونس',36.8065,10.1815],['طرابلس',32.8872,13.1913],['إسطنبول',41.0082,28.9784],['أنقرة',39.9334,32.8597],['إزمير',38.4237,27.1428],['لندن',51.5074,-0.1278],['باريس',48.8566,2.3522],['نيويورك',40.7128,-74.006],['تورنتو',43.6532,-79.3832],['كوالالمبور',3.139,101.6869],['جاكرتا',-6.2088,106.8456],['كراتشي',24.8607,67.0011]];
+const MET={u:['أم القرى',18.5,null,90],m:['رابطة العالم الإسلامي',18,17,0],e:['الهيئة المصرية',19.5,17.5,0],k:['كراتشي',18,18,0]};
+const D2R=Math.PI/180,sin=a=>Math.sin(a*D2R),cos=a=>Math.cos(a*D2R),tan=a=>Math.tan(a*D2R),asin=x=>Math.asin(x)/D2R,acos=x=>Math.acos(x)/D2R,atan2=(y,x)=>Math.atan2(y,x)/D2R,acot=x=>Math.atan(1/x)/D2R;
+const fix=(a,b)=>{a=a-b*Math.floor(a/b);return a<0?a+b:a;};
+function jdate(y,m,d){if(m<=2){y--;m+=12;}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5;}
+function sunPos(jd){const D=jd-2451545,g=fix(357.529+.98560028*D,360),q=fix(280.459+.98564736*D,360),L=fix(q+1.915*sin(g)+.02*sin(2*g),360),e=23.439-.00000036*D,RA=fix(atan2(cos(e)*sin(L),cos(L))/15,24);return{d:asin(sin(e)*sin(L)),eq:q/15-RA};}
+// ملاحظة: نسخة مبسّطة وواضحة
+function times(date,lat,lng,tz,mk,hanafi){const jd=jdate(date.getFullYear(),date.getMonth()+1,date.getDate())-lng/360;const sp=h=>sunPos(jd+h/24);
+ const noon=fix(12-sp(12).eq,24);const dh=noon+tz-lng/15;
+ const at=(angle,h,ccw)=>{const s=sp(h);const c=(-sin(angle)-sin(s.d)*sin(lat))/(cos(s.d)*cos(lat));if(c>1||c<-1)return NaN;const t=acos(c)/15;const mid=fix(12-s.eq,24);return mid+(ccw?-t:t)+tz-lng/15;};
+ const M=MET[mk];const rise=at(.833,6,true),set=at(.833,18,false);
+ const fajr=at(M[1],5,true);let isha=M[2]===null?set+M[3]/60:at(M[2],19,false);
+ const f=hanafi?2:1,s=sp(15),aA=acot(f+tan(Math.abs(lat-s.d)));const sd=sp(15);const c=(sin(aA)-sin(sd.d)*sin(lat))/(cos(sd.d)*cos(lat));const asr=fix(12-sd.eq,24)+acos(c)/15+tz-lng/15;
+ return{f:fajr,s:rise,d:dh+ 2/60,a:asr,m:set+1/60,i:isha};}
+const fmt=h=>{if(isNaN(h))return'—';h=fix(h+.5/60,24);let H=Math.floor(h),Mi=Math.floor((h-H)*60);const ap=H<12?'ص':'م';return(H%12||12)+':'+String(Mi).padStart(2,'0')+' '+ap;};
+const toMin=h=>Math.round(fix(h,24)*60);
+const hh=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const qibla=(lat,lng)=>{const K=[21.4225,39.8262],dl=(K[1]-lng)*D2R,p1=lat*D2R,p2=K[0]*D2R;return fix(Math.atan2(Math.sin(dl),Math.cos(p1)*Math.tan(p2)-Math.sin(p1)*Math.cos(dl))/D2R,360);};
+const PS=()=>{const p=X2().pr;if(p.ci===undefined){p.ci=0;p.lat=CITIES[0][1];p.lng=CITIES[0][2];p.m='u';p.h=false;}return p;};
+const PZ=()=>Z.pr||(Z.pr={});
+let heading=null;
+const onOri=e=>{let h=null;if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;else if(e.alpha!==null&&e.alpha!==undefined)h=360-e.alpha;if(h===null)return;heading=h;const a=G('qArrow');if(a){const q=qibla(PS().lat,PS().lng);a.style.transform='rotate('+(q-heading)+'deg)';}};
+V.prayer=function(){const p=PS(),d=new Date(),tz=-d.getTimezoneOffset()/60;const T=times(d,p.lat,p.lng,tz,p.m,p.h);
+ const N=[['f','الفجر','🌌'],['s','الشروق','🌅'],['d','الظهر','☀️'],['a','العصر','🌤️'],['m','المغرب','🌇'],['i','العشاء','🌙']];
+ const nowM=d.getHours()*60+d.getMinutes();let nx=N.find(n=>toMin(T[n[0]])>nowM)||N[0],nxm=toMin(T[nx[0]]),diff=(nxm-nowM+1440)%1440;
+ const q=Math.round(qibla(p.lat,p.lng));
+ return{t:'مواقيت الصلاة والقبلة',h:`<div class="card" style="text-align:center;border:2px solid #0f8f7a"><div class="mu sm">الصلاة القادمة</div><div style="font-size:28px;font-weight:800;color:#0f8f7a">${nx[2]} ${nx[1]}</div><div style="font-size:20px">${fmt(T[nx[0]])} — بعد ${Math.floor(diff/60)} س ${diff%60} د</div></div>
+ ${N.map(n=>`<div class="card fx" style="${n===nx?'border:2px solid #0f8f7a;':''}"><span style="font-size:24px">${n[2]}</span><b style="flex:1;margin-inline-start:10px">${n[1]}</b><b style="font-size:18px">${fmt(T[n[0]])}</b></div>`).join('')}
+ <div class="card"><b>📍 المدينة</b><select id="prC" style="${inpS};margin-top:6px">${CITIES.map((c,i)=>`<option value="${i}" ${p.ci===i?'selected':''}>${c[0]}</option>`).join('')}<option value="-1" ${p.ci===-1?'selected':''}>موقع مخصّص (خط العرض/الطول)</option></select>
+ <div class="fx" style="gap:6px"><input id="prLa" type="number" step="any" value="${p.lat}" style="${inpS};flex:1"><input id="prLo" type="number" step="any" value="${p.lng}" style="${inpS};flex:1"></div><div class="fx" style="gap:6px;flex-wrap:wrap"><button class="chip" data-a="prSet">حفظ الموقع</button><button class="chip" data-a="prGeo">📡 استخدم موقعي</button></div>
+ <div class="mu sm" style="margin-top:8px">طريقة الحساب</div><select id="prM" style="${inpS}">${Object.keys(MET).map(k=>`<option value="${k}" ${p.m===k?'selected':''}>${MET[k][0]}</option>`).join('')}</select><label class="fx" style="gap:8px"><input id="prH" type="checkbox" ${p.h?'checked':''}> العصر بالمذهب الحنفي (ظل مثلين)</label><button class="btn ghost" data-a="prSet" style="margin-top:6px">تطبيق</button></div>
+ <div class="card" style="text-align:center"><b>🕋 اتجاه القبلة</b><div style="font-size:28px;font-weight:800;margin:6px 0">${q}° من الشمال</div><div style="width:150px;height:150px;border-radius:50%;border:3px solid #C8921B;margin:8px auto;position:relative"><div style="position:absolute;top:4px;left:0;right:0;text-align:center;font-size:12px" class="mu">شمال</div><div id="qArrow" style="position:absolute;inset:0;transform:rotate(${q}deg);transition:transform .3s"><div style="position:absolute;top:14px;left:50%;margin-left:-14px;font-size:28px">🕋</div><div style="position:absolute;top:44px;left:50%;width:4px;height:50px;margin-left:-2px;background:#0f8f7a;border-radius:2px"></div></div></div><div class="mu sm" style="line-height:1.8">الأيقونة تشير للقبلة إذا كان أعلى الهاتف نحو الشمال. اضغط «تشغيل البوصلة» ليتحرك السهم مع اتجاه هاتفك (إن دعمه جهازك). الدقة تقريبية، تأكد بمعالم مكانك.</div><button class="btn ghost" data-a="prCmp">🧭 تشغيل البوصلة</button></div>
+ <div class="card"><b>🔗 ربط بالتطبيق</b><div class="mu sm" style="margin:4px 0 8px">استخدم هذه الأوقات في منظّم الوقت وإشعارات الصلاة.</div><button class="btn" data-a="prUse">✅ اعتمد أوقات اليوم في المنظّم والإشعارات</button></div>
+ <div class="card mu sm" style="line-height:1.8">الأوقات محسوبة فلكياً داخل التطبيق بلا إنترنت، وقد تختلف دقيقة أو دقيقتين عن التقويم الرسمي لمدينتك. اعتمد الجدول الرسمي المحلي عند الحاجة.</div>`};};
+Object.assign(ACT,{prSet:()=>{const p=PS(),i=+G('prC').value;if(i>=0&&i!==p.ci){p.ci=i;p.lat=CITIES[i][1];p.lng=CITIES[i][2];}else{p.ci=i;if(i<0){p.lat=+G('prLa').value;p.lng=+G('prLo').value;}}p.m=G('prM').value;p.h=G('prH').checked;if(i<0&&(isNaN(p.lat)||isNaN(p.lng))){toast('إحداثيات غير صحيحة');return;}save();toast('تم الحفظ');render();},
+ prGeo:()=>{if(!navigator.geolocation){toast('الجهاز لا يدعم تحديد الموقع');return;}navigator.geolocation.getCurrentPosition(r=>{const p=PS();p.ci=-1;p.lat=+r.coords.latitude.toFixed(4);p.lng=+r.coords.longitude.toFixed(4);save();toast('تم تحديد موقعك');render();},()=>toast('لم يُسمح بتحديد الموقع'),{timeout:10000});},
+ prCmp:async()=>{try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){toast('لم يُسمح بالبوصلة');return;}}window.addEventListener('deviceorientationabsolute',onOri,true);window.addEventListener('deviceorientation',onOri,true);toast('حرّك هاتفك أفقياً ببطء');}catch(e){toast('البوصلة غير مدعومة في جهازك');}},
+ prUse:()=>{const p=PS(),d=new Date(),tz=-d.getTimezoneOffset()/60,T=times(d,p.lat,p.lng,tz,p.m,p.h);if(isNaN(T.f)||isNaN(T.i)){toast('تعذّر الحساب لهذا الموقع');return;}const t=window.TPX?window.TPX.TP():null;if(t){t.set.pt={f:hh(toMin(T.f)),d:hh(toMin(T.d)),a:hh(toMin(T.a)),m:hh(toMin(T.m)),i:hh(toMin(T.i))};t.set.pray=true;}const nt=X().nt=X().nt||{};nt.c=nt.c||{};nt.c.pray=Object.assign(nt.c.pray||{},{on:true});save();toast('اعتُمدت الأوقات في المنظّم والإشعارات ✅');}});
+// ===== تتبع المنهج =====
+const SS=['⚪ لم أبدأ','🟡 أدرس','🔵 راجعت','🟢 أتقنت'];
+V.syllabus=function(){const y=X2().sy,z=Z.sy||(Z.sy={s:''});const subs=S.subjects;if(!subs.length)return{t:'تتبع المنهج',h:'<div class="card" style="text-align:center;line-height:2">أضف موادك أولاً من «المواد» ثم عُد هنا لتتبع دروس كل مادة.<br><button class="btn" data-a="nav" data-v="subjects">افتح المواد</button></div>'};
+ const sid=z.s||subs[0].id;const L=y[sid]||[];let all=0,tot=0;subs.forEach(s=>{(y[s.id]||[]).forEach(t=>{tot++;all+=t.s;});});
+ return{t:'تتبع المنهج',h:`<div class="card" style="text-align:center"><div class="mu sm">جاهزيتك الإجمالية</div><b style="font-size:30px;color:var(--blue)">${tot?Math.round(all/(tot*3)*100):0}%</b><div class="mu sm">${tot} درساً عبر ${subs.length} مواد</div></div>
+ <div class="chips" style="margin:8px 0;flex-wrap:wrap">${subs.map(s=>{const l=y[s.id]||[];const p=l.length?Math.round(l.reduce((a,t)=>a+t.s,0)/(l.length*3)*100):0;return`<button class="chip" aria-pressed="${s.id===sid}" data-a="syS" data-v="${s.id}">${esc(s.n)} ${p}%</button>`;}).join('')}</div>
+ <div class="card"><b>➕ أضف دروس المادة (درس في كل سطر)</b><textarea id="syT" rows="4" style="${inpS};padding:10px;min-height:90px;margin-top:6px" placeholder="الفصل 1&#10;الفصل 2"></textarea><button class="btn" data-a="syAdd">إضافة</button></div>
+ ${L.map((t,i)=>`<div class="card fx" style="gap:8px"><button class="chip" data-a="syCy" data-v="${i}" style="min-width:104px">${SS[t.s]}</button><span style="flex:1">${esc(t.t)}</span><button class="chip" data-a="syRm" data-v="${i}">🗑️</button></div>`).join('')}
+ ${L.some(t=>t.s<3)?'<button class="btn ghost" data-a="syPl" style="margin-top:8px">🧭 أضف الدروس غير المتقنة إلى منظّم الوقت</button>':''}`};};
+Object.assign(ACT,{syS:d=>{Z.sy.s=d.v;render();},syAdd:()=>{const z=Z.sy,y=X2().sy,sid=z.s||S.subjects[0].id,l=G('syT').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!l.length)return;(y[sid]=y[sid]||[]).push(...l.map(t=>({t,s:0})));save();render();},
+ syCy:d=>{const y=X2().sy,sid=Z.sy.s||S.subjects[0].id,t=y[sid][+d.v];t.s=(t.s+1)%4;save();render();},syRm:d=>{const y=X2().sy,sid=Z.sy.s||S.subjects[0].id;y[sid].splice(+d.v,1);save();render();},
+ syPl:()=>{const y=X2().sy,sid=Z.sy.s||S.subjects[0].id,sb=S.subjects.find(s=>s.id===sid),t=window.TPX.TP();let n=0;(y[sid]||[]).filter(x=>x.s<3).forEach(x=>{t.tk.push({id:uid(),t:sb.n+': '+x.t,dur:60,pr:2,dl:'',hard:true,sb:sid});n++;});save();toast('أُضيف '+n+' درساً إلى منظّم الوقت');}});
+// ===== متتبع الوقت =====
+const ACTS=['📚 دراسة','📖 قراءة','💼 عمل','🏃 رياضة','🕌 عبادة','🍽️ طعام','🚌 مواصلات','🎮 ترفيه','📱 جوال','😴 نوم','👨‍👩‍👧 أهل وأصدقاء','🧹 أعمال منزلية'];
+const dmin=m=>m>=60?Math.floor(m/60)+' س '+(m%60)+' د':m+' د';
+V.tracker=function(){const x=X2(),tt=x.tt,all=ACTS.concat(tt.cust),t=today(),run=tt.run;const todayL=tt.log.filter(l=>l.d===t);const by={};todayL.forEach(l=>by[l.a]=(by[l.a]||0)+l.m);const tot=Object.values(by).reduce((a,b)=>a+b,0),mx=Math.max(1,...Object.values(by));
+ const wk={};for(let i=0;i<7;i++){const d=ymd(new Date(Date.now()-i*864e5));tt.log.filter(l=>l.d===d).forEach(l=>wk[l.a]=(wk[l.a]||0)+l.m);}
+ return{t:'متتبع الوقت',h:`<div class="card" style="text-align:center;${run?'border:2px solid #2e9e6a':''}">${run?`<div class="mu sm">يعمل الآن</div><b style="font-size:20px">${esc(run.a)}</b><div id="ttClk" data-s="${run.s}" style="font-size:40px;font-weight:800;color:#2e9e6a;margin:6px 0">${hms((Date.now()-run.s)/1000)}</div><button class="btn" data-a="ttStop">⏹️ إيقاف وحفظ</button>`:`<b>ماذا تفعل الآن؟</b><div class="fx" style="gap:6px;flex-wrap:wrap;margin-top:8px;justify-content:center">${all.map(a=>`<button class="chip" data-a="ttStart" data-v="${esc(a)}">${esc(a)}</button>`).join('')}</div>`}</div>
+ <div class="card"><b>📊 اليوم: ${dmin(tot)}</b>${Object.keys(by).sort((a,b)=>by[b]-by[a]).map(a=>`<div class="fx" style="gap:8px;margin-top:6px"><span style="width:110px;font-size:13px">${esc(a)}</span><div style="flex:1;height:12px;border-radius:6px;background:var(--soft);overflow:hidden"><div style="height:100%;width:${Math.round(by[a]/mx*100)}%;background:#2f6df6"></div></div><span class="mu sm" style="width:60px">${dmin(by[a])}</span></div>`).join('')||'<div class="mu sm" style="margin-top:6px">لا سجلات اليوم</div>'}</div>
+ <div class="card"><b>🗓️ آخر 7 أيام</b>${Object.keys(wk).sort((a,b)=>wk[b]-wk[a]).map(a=>`<div class="fx" style="margin-top:6px"><span style="flex:1">${esc(a)}</span><b>${dmin(wk[a])}</b></div>`).join('')||'<div class="mu sm">لا سجلات</div>'}</div>
+ <div class="card"><b>➕ إضافة يدوية</b><div class="fx" style="gap:6px;margin-top:6px"><select id="ttA" style="${inpS};flex:2">${all.map(a=>`<option>${esc(a)}</option>`).join('')}</select><input id="ttM" type="number" placeholder="دقائق" style="${inpS};flex:1"></div><button class="btn ghost" data-a="ttAdd">أضف</button><div class="fx" style="gap:6px;margin-top:8px"><input id="ttC" placeholder="نشاط جديد (مثل: تطوّع)" style="${inpS};flex:1"><button class="chip" data-a="ttCust">إضافة نشاط</button></div></div>
+ ${todayL.slice().reverse().map(l=>`<div class="card fx"><span style="flex:1">${esc(l.a)} • ${dmin(l.m)}</span><button class="chip" data-a="ttRm" data-v="${l.id}">🗑️</button></div>`).join('')}`};};
+const hms=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+setInterval(()=>{const e=G('ttClk');if(e)e.textContent=hms((Date.now()-(+e.dataset.s))/1000);},1000);
+Object.assign(ACT,{ttStart:d=>{X2().tt.run={a:d.v,s:Date.now()};save();render();},ttStop:()=>{const tt=X2().tt,r=tt.run;if(!r)return;const m=Math.max(1,Math.round((Date.now()-r.s)/60000));tt.log.push({id:uid(),a:r.a,m,d:today()});tt.run=null;save();toast('سُجّل '+dmin(m));render();},
+ ttAdd:()=>{const m=+G('ttM').value;if(!(m>0)){toast('اكتب الدقائق');return;}X2().tt.log.push({id:uid(),a:G('ttA').value,m,d:today()});save();render();},ttCust:()=>{const v=G('ttC').value.trim();if(!v)return;X2().tt.cust.push('⭐ '+v);save();render();},
+ ttRm:d=>{const tt=X2().tt;tt.log=tt.log.filter(l=>l.id!==d.v);save();render();}});
+// ===== مصفوفة القرارات =====
+V.decide=function(){const x=X2(),z=Z.dm||(Z.dm={cur:{n:'',o:[],c:[]}}),c=z.cur;
+ const sc=c.o.map((o,i)=>[o,c.c.reduce((a,k,j)=>a+(+(c.s&&c.s[i+'_'+j])||0)*k.w,0)]);const best=sc.length?Math.max(...sc.map(a=>a[1])):0;const wt=c.c.reduce((a,k)=>a+k.w,0)*10||1;
+ return{t:'مصفوفة القرارات',h:`<div class="mu sm" style="margin-bottom:8px;line-height:1.8">قرار صعب؟ اكتب الخيارات والمعايير بأوزانها (1-5) وقيّم كل خيار (1-10) فيحسب لك الأفضل.</div>
+ <div class="card"><input id="dmN" value="${esc(c.n)}" placeholder="عنوان القرار (مثل: أي تخصص أختار؟)" style="${inpS}"><div class="fx" style="gap:6px"><input id="dmO" placeholder="خيار جديد" style="${inpS};flex:1"><button class="chip" data-a="dmAddO">＋ خيار</button></div><div class="fx" style="gap:6px"><input id="dmC" placeholder="معيار (مثل: الراتب)" style="${inpS};flex:2"><input id="dmW" type="number" min="1" max="5" value="3" style="${inpS};flex:1"><button class="chip" data-a="dmAddC">＋ معيار</button></div></div>
+ ${c.o.length&&c.c.length?`<div class="card" style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th></th>${c.o.map((o,i)=>`<th style="padding:6px">${esc(o)} <button class="chip" data-a="dmRmO" data-v="${i}" style="padding:2px 6px">×</button></th>`).join('')}</tr>${c.c.map((k,j)=>`<tr><td style="padding:6px"><b>${esc(k.n)}</b> <span class="mu sm">(${k.w}) <button class="chip" data-a="dmRmC" data-v="${j}" style="padding:2px 6px">×</button></span></td>${c.o.map((o,i)=>`<td style="padding:4px"><input data-dm="${i}_${j}" type="number" min="0" max="10" value="${(c.s&&c.s[i+'_'+j])||''}" style="width:56px;min-height:38px;border-radius:8px;text-align:center;font-size:16px"></td>`).join('')}</tr>`).join('')}</table></div>
+ <div class="card"><b>🏆 النتيجة</b>${sc.sort((a,b)=>b[1]-a[1]).map((a,i)=>`<div class="fx" style="gap:8px;margin-top:8px"><span style="width:90px">${i===0&&best>0?'🥇 ':''}${esc(a[0])}</span><div style="flex:1;height:14px;border-radius:7px;background:var(--soft);overflow:hidden"><div style="height:100%;width:${Math.round(a[1]/wt*100)}%;background:${i===0?'#2e9e6a':'#9db8f5'}"></div></div><b>${Math.round(a[1]/wt*100)}%</b></div>`).join('')}</div>
+ <div class="fx" style="gap:8px"><button class="btn" data-a="dmSave">💾 احفظ القرار</button><button class="btn ghost" data-a="dmNew">قرار جديد</button></div>`:''}
+ ${x.dm.length?`<div class="card" style="margin-top:10px"><b>🗂️ قراراتي المحفوظة</b>${x.dm.map((d,i)=>`<div class="fx" style="margin-top:6px"><span style="flex:1">${esc(d.n||'بدون عنوان')}</span><button class="chip" data-a="dmLoad" data-v="${i}">فتح</button><button class="chip" data-a="dmDel" data-v="${i}">🗑️</button></div>`).join('')}</div>`:''}`};};
+document.addEventListener('input',e=>{const el=e.target;if(!el.dataset)return;if(el.dataset.dm){const c=Z.dm.cur;c.s=c.s||{};c.s[el.dataset.dm]=+el.value;}});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.dm){render();}});
+Object.assign(ACT,{dmAddO:()=>{const c=Z.dm.cur,v=G('dmO').value.trim();c.n=G('dmN').value;if(v)c.o.push(v);render();},dmAddC:()=>{const c=Z.dm.cur,v=G('dmC').value.trim();c.n=G('dmN').value;if(v)c.c.push({n:v,w:Math.max(1,Math.min(5,+G('dmW').value||3))});render();},
+ dmRmO:d=>{Z.dm.cur.o.splice(+d.v,1);Z.dm.cur.s={};render();},dmRmC:d=>{Z.dm.cur.c.splice(+d.v,1);Z.dm.cur.s={};render();},
+ dmSave:()=>{const c=Z.dm.cur;c.n=G('dmN').value;X2().dm.push(JSON.parse(JSON.stringify(c)));save();toast('تم الحفظ');},dmNew:()=>{Z.dm.cur={n:'',o:[],c:[]};render();},
+ dmLoad:d=>{Z.dm.cur=JSON.parse(JSON.stringify(X2().dm[+d.v]));render();},dmDel:d=>{X2().dm.splice(+d.v,1);save();render();}});
+// ===== تسجيل في التطبيق =====
+const REG=[['prayer','مواقيت الصلاة والقبلة','🕌','حياتي وعافيتي','مواقيت الصلاة تُحسب داخل التطبيق بلا إنترنت لمدينتك مع اتجاه القبلة وبوصلة، ويمكن اعتمادها في منظّم الوقت وإشعارات الصلاة. اختر مدينتك أو اضغط «استخدم موقعي».','صلاة قبلة أذان فجر ظهر عصر مغرب عشاء'],
+ ['syllabus','تتبع المنهج','📚','الدراسة','لكل مادة أضف دروسها (سطر لكل درس) ثم اضغط حالة الدرس لتتدرج: لم أبدأ ← أدرس ← راجعت ← أتقنت. ترى نسبة جاهزيتك لكل مادة وللكل، ويمكنك إرسال غير المتقن إلى منظّم الوقت.','منهج دروس فصول جاهزية تقدم'],
+ ['tracker','متتبع الوقت','⏱️','الدراسة','اضغط النشاط الذي تفعله فيبدأ عدّاد، ثم أوقفه ليُحفظ. تعرف أين يذهب يومك وأسبوعك، ويمكنك الإضافة يدوياً وإنشاء أنشطة خاصة.','وقت تتبع نشاط ساعات إنتاجية'],
+ ['decide','مصفوفة القرارات','⚖️','الملحقات','اكتب الخيارات والمعايير (وزن 1-5) وقيّم كل خيار (1-10) فيحسب الأفضل بالنسبة المئوية. احفظ قراراتك لتعود إليها.','قرار اختيار مقارنة معايير']];
+REG.forEach(r=>{DET[r[0]]=r[4];HKW[r[0]]=r[5];FEMO[r[0]]=r[2];if(!MORE_ITEMS.some(a=>a[2]===r[0]))MORE_ITEMS.push([r[1],'book',r[0]]);HOME_GROUPS.forEach(g=>{if(g[0]===r[3]&&!g[2].includes(r[0]))g[2].push(r[0]);});});
+// اربطها بجدول الأسماء للروابط
+try{window.__LBX={prayer:'المواقيت',syllabus:'تتبع المنهج',tracker:'متتبع الوقت',decide:'القرارات'};}catch(e){}
+{const f=V.prayer;V.prayer=function(){const r=f.apply(this,arguments);return Object.assign({},r,{h:hpBar('prayer')+r.h});};}
+})();
+
+/* v72: كل خيارات القرآن تفتح بالصفحات */
+(function(){
+ACT.qOpen=d=>{qStop();const z=qS(),s=+d.v,a=d.ay?+d.ay:1;z.ay=d.ay?s+':'+a:null;z.q='';window.qPgFind(s,a);window.scrollTo(0,0);};
+const o=ACT.qsOpen;ACT.qsOpen=d=>{const z=qS();z.ay=d.v;o(d);};
 })();
 
 /* عند فتح التطبيق */
